@@ -91,6 +91,8 @@ These policies operate on the available first-parent history and comparable snap
 
 ## Use with Neuromancer
 
+Thanks to [@kiebor81](https://github.com/kiebor81) for [Neuromancer](https://github.com/kiebor81/neuromancer). Its approach to carrying project decisions and verification evidence across agent sessions inspired the Sluice evidence companion.
+
 Use the [Sluice evidence companion](skills/sluice-evidence/SKILL.md) alongside Neuromancer planning, implementation and review. Bind the MCP process to the project and explicitly allowlist the reference repositories it may read. When the MCP returns `requires_bundle: true`, attach its bundle ID and covered file scope to the Neuromancer work item before proposing structural changes. Reviewers inspect the cited diff and use that same bundle to evaluate the candidate against the current contract and project checks. The flag covers all requested files even when the tool trims detailed rows.
 
 ## Check a candidate patch
