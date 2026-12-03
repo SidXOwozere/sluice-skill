@@ -8,7 +8,9 @@ Sluice turns pinned Git history and frozen scanner exports into evidence an agen
 
 ### Install the runtime and skills
 
-Python 3.11+ and Git on macOS or Linux. Windows is supported only via WSL 2 (Debian or Ubuntu). Native Windows is untested.
+Python 3.11+ and Git on macOS or Linux. On Windows, install and run inside Debian or Ubuntu on WSL 2; native Windows is untested.
+
+Supported source languages are **Python, JavaScript, TypeScript, Java, and Go**.
 
 ```sh
 uv sync --locked --extra sweep
@@ -115,7 +117,9 @@ The re-check reads Git blobs from the index or commit and uses the same threshol
 
 The gate uses Lizard's maximum function complexity, that complexity times churn over up to 20 first-parent commits, and extra occurrences of normalized four-line blocks. It recognizes extraction through moved code and a new direct call. Use full Git history or provide the complete churn window and its parent. A hotspot rise requires complete Sonar captures with matching profiles for the exact base and candidate, even if both have zero findings. The local candidate capture must carry the staged tree ID as its revision. CI compares a commit and its first parent.
 
-A negative score exits nonzero unless the final commit-message trailer block includes exactly one `Sluice-Override: <approval_reference>` and `--approval` supplies the corresponding trusted owner record. That JSON record contains `owner`, `reason`, `approval_reference`, timezone-qualified `expiry`, `base` (the base commit), `candidate` (the candidate tree ID), and `triggers` (the exact file and rule entries from the failed check). Keep the approval source and CI check definition outside candidate control. The fixture tests verify the command's JSON verdict and exit status. Hosted enforcement depends on the repository's protection settings and trusted inputs.
+A negative score exits nonzero unless the final commit-message trailer block includes exactly one `Sluice-Override: <approval_reference>` and `--approval` supplies the matching record. Overrides require a trusted approval record containing `owner`, `reason`, timezone-qualified `expiry`, `base` (the base commit), and `candidate` (the candidate tree ID). The JSON also includes `approval_reference` and `triggers` (the exact file and rule entries from the failed check). See `sluice recheck --help` for the CLI option and the [recheck tests](tests/test_recheck.py) for the complete record format.
+
+Keep the approval source and CI check definition outside candidate control. The fixture tests verify the command's JSON verdict and exit status. Hosted enforcement depends on the repository's protection settings and trusted inputs.
 
 ## Run an offline history sweep
 
