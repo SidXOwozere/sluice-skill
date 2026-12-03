@@ -10,9 +10,9 @@ from pathlib import Path
 
 from .antipattern import blocks, churn_at, function_changes, git_delta, inspect_blob, movement
 from .collector import CHURN_WINDOW
-from .lizard_scan import SUFFIXES, read_blob
+from .lizard_scan import DEFAULT_LANGUAGES, analyzer_suffix, read_blob
 from .patch_gate import DELTAS, measure_row, valid_approval
-from .sources import Repo, git, git_environment, snapshot, unique_keys, valid_path
+from .sources import Repo, configurations, git, git_environment, snapshot, unique_keys, valid_path
 from .store import canonical
 
 TRAILER = "Sluice-Override"
@@ -53,7 +53,7 @@ def changed_sources(repo, base, tree):
             continue
         added, removed, raw_path = entry.split(b"\t", 2)
         path = raw_path.decode("utf-8", errors="surrogateescape")
-        if Path(path).suffix not in SUFFIXES:
+        if repo.language(path) is None:
             continue
         if not valid_path(path) or added == b"-" or removed == b"-":
             raise ValueError(f"Cannot measure changed source path {path!r}")
@@ -78,11 +78,13 @@ def scan_sources(repo, base, tree, changes):
                           env=git_environment(), stdin=subprocess.PIPE, stdout=subprocess.PIPE) as batch:
         try:
             for path in sorted(changes):
+                suffix = analyzer_suffix(Path(path).suffix, repo.language(path))
+                filename = str(Path(path).with_suffix(suffix))
                 for revision, observations in ((base, before), (tree, after)):
                     oid = git_blob(repo, revision, path)
                     if oid is None:
                         continue
-                    blob = inspect_blob(analyze, path, read_blob(batch, oid))
+                    blob = inspect_blob(analyze, filename, read_blob(batch, oid))
                     if blob is None:
                         raise ValueError(f"Lizard could not measure {path} at {revision}")
                     observations[path] = blob
@@ -174,8 +176,19 @@ def approved_override(repo, message, approval_path, base, tree, triggers):
     return approved
 
 
+def recheck_repository(args):
+    if args.config:
+        repos = [repo for repo in configurations(args.config) if args.repo_id in (None, repo.id)]
+        if len(repos) != 1:
+            raise ValueError("Select one configured repository with --repo-id")
+        return repos[0]
+    if args.repo_id:
+        raise ValueError("--repo-id requires --config")
+    return Repo("recheck", (args.repo or Path.cwd()).resolve(), "HEAD", Path("."), DEFAULT_LANGUAGES, None, 1)
+
+
 def check(args):
-    repo = Repo("recheck", args.repo.resolve(), "HEAD", Path("."), {ext: ext[1:] for ext in SUFFIXES}, None, 1)
+    repo = recheck_repository(args)
     if args.commit:
         revision = commit_id(repo, args.commit)
         base = commit_id(repo, f"{revision}^1")
@@ -205,7 +218,10 @@ def check(args):
 
 
 def add_arguments(parser):
-    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--repo", type=Path, help="Repository path with the default source languages")
+    source.add_argument("--config", type=Path, help="Use a repos.yaml path, language map, and file scope")
+    parser.add_argument("--repo-id", help="Select an entry when --config contains several repositories")
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument("--commit", help="Check this immutable commit and its first parent in CI")
     inputs.add_argument("--message-file", type=Path, help="Proposed message from the local commit-msg hook")

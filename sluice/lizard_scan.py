@@ -1,4 +1,4 @@
-"""Optional, offline Lizard snapshot producer for Python, JavaScript and TypeScript."""
+"""Optional, offline Lizard snapshot producer for configured source languages."""
 
 import argparse
 import io
@@ -7,6 +7,7 @@ import sys
 import tokenize
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
 
@@ -18,7 +19,43 @@ RULES = {"lizard:CCN15": ("cyclomatic_complexity", 15),
          "lizard:NLOC60": ("nloc", 60),
          "lizard:PARAM6": ("parameter_count", 6)}
 MAX_SOURCE_BYTES = 512 * 1024
-SUFFIXES = {".py", ".js", ".jsx", ".cjs", ".mjs", ".ts", ".tsx", ".mts", ".cts"}
+LEGACY_LANGUAGES = {
+    ".py": "python",
+    ".js": "javascript", ".jsx": "javascript", ".cjs": "javascript", ".mjs": "javascript",
+    ".ts": "typescript", ".tsx": "typescript", ".mts": "typescript", ".cts": "typescript",
+}
+DEFAULT_LANGUAGES = {**LEGACY_LANGUAGES, ".java": "java", ".go": "go"}
+
+
+@lru_cache(maxsize=None)
+def analyzer_suffix(suffix, language):
+    """Select a Lizard reader through the filename API, including for custom suffixes."""
+    import lizard
+    from lizard_languages import languages
+
+    name = language.casefold()
+    if LEGACY_LANGUAGES.get(suffix) == name:
+        # Preserve the original JS/TS dialect routing and preexisting capture profiles.
+        return suffix
+    native = lizard.get_reader_for(f"source{suffix}")
+    if native and any(alias.casefold() == name for alias in native.language_names):
+        return suffix
+    for reader in languages():
+        if any(alias.casefold() == name for alias in reader.language_names):
+            return f".{reader.ext[0]}"
+    if suffix in LEGACY_LANGUAGES:
+        # Older configurations also used the language value as an arbitrary ledger label.
+        return suffix
+    raise ValueError(f"No Lizard reader for {suffix!r} mapped to {language!r}")
+
+
+def scan_profile(repo, selectors):
+    parts = ["lizard-sweep-v1", version("lizard"), list(sys.version_info[:2]),
+             RULES, repo.languages, repo.include, repo.exclude, MAX_SOURCE_BYTES]
+    if any(suffix not in LEGACY_LANGUAGES or selected != suffix for suffix, selected in selectors.items()):
+        parts[0] = "lizard-sweep-v2"
+        parts.append(selectors)
+    return digest(parts)
 
 
 def source_files(repo, revision):
@@ -29,8 +66,7 @@ def source_files(repo, revision):
         metadata, raw_path = row.split(b"\t", 1)
         mode, kind, blob = metadata.split()
         path = raw_path.decode("utf-8", errors="surrogateescape")
-        if (mode in (b"100644", b"100755") and kind == b"blob" and valid_path(path)
-                and repo.language(path) and Path(path).suffix in SUFFIXES):
+        if mode in (b"100644", b"100755") and kind == b"blob" and valid_path(path) and repo.language(path):
             yield path, blob
 
 
@@ -81,8 +117,8 @@ def measure(analyze, path, raw):
 def scan_repository(repo):
     import lizard
 
-    profile = digest(["lizard-sweep-v1", version("lizard"), list(sys.version_info[:2]),
-                      RULES, repo.languages, repo.include, repo.exclude, MAX_SOURCE_BYTES])
+    selectors = {suffix: analyzer_suffix(suffix, language) for suffix, language in repo.languages.items()}
+    profile = scan_profile(repo, selectors)
     repo.snapshots.mkdir(parents=True, exist_ok=True)
     cache = {}
     written = skipped = 0
@@ -99,9 +135,11 @@ def scan_repository(repo):
                     continue
                 files = {}
                 for path, blob in source_files(repo, revision):
-                    key = (Path(path).suffix, blob)
+                    suffix = Path(path).suffix
+                    key = (repo.languages[suffix], suffix, blob)
                     if key not in cache:
-                        cache[key] = measure(lizard.analyze_file.analyze_source_code, path,
+                        cache[key] = measure(lizard.analyze_file.analyze_source_code,
+                                            str(Path(path).with_suffix(selectors[suffix])),
                                             read_blob(batch, blob))
                     evidence = cache[key]
                     if evidence is None:

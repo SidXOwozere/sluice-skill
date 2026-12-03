@@ -34,6 +34,43 @@ BLOCK = """\
     publish(result)
 """
 SOURCE = "src/case.py"
+JAVASCRIPT_BASE = """\
+function formatResult(value) {
+    return value;
+}
+"""
+JAVASCRIPT_RISK = JAVASCRIPT_BASE.replace("    return value;", """\
+    if (value === 0) { return 0; }
+    if (value === 1) { return 1; }
+    if (value === 2) { return 2; }
+    if (value === 3) { return 3; }
+    return value;""")
+JAVA_BASE = """\
+class FormatResult {
+    static int formatResult(int value) {
+        return value;
+    }
+}
+"""
+JAVA_RISK = JAVA_BASE.replace("        return value;", """\
+        if (value == 0) { return 0; }
+        if (value == 1) { return 1; }
+        if (value == 2) { return 2; }
+        if (value == 3) { return 3; }
+        return value;""")
+GO_BASE = """\
+package format
+
+func formatResult(value int) int {
+    return value
+}
+"""
+GO_RISK = GO_BASE.replace("    return value", """\
+    if value == 0 { return 0 }
+    if value == 1 { return 1 }
+    if value == 2 { return 2 }
+    if value == 3 { return 3 }
+    return value""")
 
 
 @unittest.skipUnless(importlib.util.find_spec("lizard"), "Lizard sweep extra is required")
@@ -44,7 +81,8 @@ class RecheckTest(unittest.TestCase):
         root = Path(temporary.name)
         self.repo = root / "repo"
         self.repo.mkdir()
-        self.file = self.repo / SOURCE
+        self.source = SOURCE
+        self.file = self.repo / self.source
         self.file.parent.mkdir()
         self.root = root
         self.env = {**git_environment(), "LC_ALL": "C"}
@@ -62,7 +100,14 @@ class RecheckTest(unittest.TestCase):
 
     def stage(self, contents, env=None):
         self.file.write_text(contents, encoding="utf-8")
-        self.git("add", "--", SOURCE, env=env)
+        self.git("add", "--", self.source, env=env)
+
+    def set_language_baseline(self, path, text):
+        self.source = path
+        self.file = self.repo / path
+        self.stage(text)
+        self.git("commit", "-qm", "Language fixture baseline")
+        self.base = self.git("rev-parse", "HEAD")
 
     def scans(self, revision, *, old_issues=None, new_issues=None):
         result = []
@@ -70,27 +115,69 @@ class RecheckTest(unittest.TestCase):
             path = self.root / f"{label}.json"
             scan = {"schema": 1, "revision": rev, "scanner": "sonarqube", "profile": "same-rules",
                     "analysis": f"scanner-{label}", "complete": True,
-                    "files": {SOURCE: {"complexity": 1, "issues": issues or {}, "excluded_issues": []}}}
+                    "files": {self.source: {"complexity": 1, "issues": issues or {}, "excluded_issues": []}}}
             path.write_text(json.dumps(scan), encoding="utf-8")
             result.extend([f"--sonar-{label}", str(path)])
         return result
 
-    def gate(self, *args, env=None, operator_cli=False):
+    def gate(self, *args, env=None, operator_cli=False, config=None):
         command = ["sluice", "recheck"] if operator_cli else ["sluice.recheck"]
+        scope = ["--config", str(config), "--repo-id", "fixture"] if config else ["--repo", str(self.repo)]
         result = subprocess.run(
-            [sys.executable, "-m", *command, "--repo", str(self.repo), *args],
+            [sys.executable, "-m", *command, *scope, *args],
             env=self.env if env is None else env, capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.stderr, "")
         return result.returncode, json.loads(result.stdout)
 
     def test_operator_recheck_blocks_and_releases_with_an_approved_commit_trailer(self):
-        self.stage(RISK)
+        self.assert_operator_override(RISK)
+
+    def test_javascript_recheck_blocks_and_requires_approved_override(self):
+        self.set_language_baseline("src/format.js", JAVASCRIPT_BASE)
+        self.assert_operator_override(JAVASCRIPT_RISK)
+
+    def test_typescript_recheck_blocks_and_requires_approved_override(self):
+        self.set_language_baseline("src/format.ts", JAVASCRIPT_BASE.replace("(value)", "(value: number): number", 1))
+        self.assert_operator_override(JAVASCRIPT_RISK.replace("(value)", "(value: number): number", 1))
+
+    def test_java_recheck_blocks_and_requires_approved_override(self):
+        self.set_language_baseline("src/FormatResult.java", JAVA_BASE)
+        self.assert_operator_override(JAVA_RISK)
+
+    def test_go_recheck_blocks_and_requires_approved_override(self):
+        self.set_language_baseline("src/format.go", GO_BASE)
+        self.assert_operator_override(GO_RISK)
+
+    def test_recheck_uses_configured_custom_suffix_and_file_scope(self):
+        self.set_language_baseline("src/format.gosrc", GO_BASE)
+        self.stage(GO_RISK)
+        for filename in ("outside.gosrc", "src/ignored.gosrc"):
+            (self.repo / filename).write_text(GO_RISK, encoding="utf-8")
+            self.git("add", "--", filename)
+        config = self.root / "repos.yaml"
+        config.write_text(
+            "repos:\n  - id: fixture\n    path: repo\n    ref: HEAD\n    snapshots: captures\n"
+            "    languages: {'.gosrc': go}\n    include: [src/]\n    exclude: ['src/ignored.*']\n",
+            encoding="utf-8",
+        )
+        code, blocked = self.gate(*self.scans(self.git("write-tree")), config=config, operator_cli=True)
+        self.assertEqual((code, blocked["score"], blocked["release"]), (1, "negative", False))
+        [row] = blocked["files"]
+        self.assertEqual(row["path"], self.source)
+        self.assertEqual(row["complexity_delta"], 4)
+
+    def assert_operator_override(self, source):
+        self.stage(source)
         self.git("commit", "-qm", "Increase formatter complexity")
         initial = self.git("rev-parse", "HEAD")
         code, blocked = self.gate("--commit", initial, *self.scans(initial), operator_cli=True)
         self.assertEqual((code, blocked["score"], blocked["release"]), (1, "negative", False))
-        self.assertGreater(blocked["files"][0]["complexity_delta"], 3)
+        [row] = blocked["files"]
+        self.assertEqual(row["path"], self.source)
+        self.assertEqual(row["complexity_delta"], 4)
+        self.assertGreater(row["hotspot_delta"], 0)
+        self.assertEqual(blocked["triggers"], measure_row(row))
         self.assertIn("Sluice-Override trailer", blocked["error"])
 
         approval = self.root / "release-approval.json"

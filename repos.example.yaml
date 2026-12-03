@@ -8,5 +8,10 @@ repos:
     followup: 3
     languages:
       ".py": python
+      ".js": javascript
       ".ts": typescript
-      ".rb": ruby
+      ".java": java
+      ".go": go
+    # Optional file paths or directory prefixes for includes, and globs for excludes.
+    # include: [src/, pkg/, cmd/]
+    # exclude: ['src/generated/*', '*_test.go']

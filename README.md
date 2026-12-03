@@ -44,6 +44,8 @@ Retain the reported export SHA-256 separately from the database. Supply it to `v
 
 The unchanged replay guarantee applies to the same local repository identity, policy, Git history, and capture files. The collector reports zero new records and zero new Git observations on that replay. It still checks capture contents against their saved digests. Use a new repository ID when replacing the history or policy for an existing one.
 
+For Lizard, map repository-relative file suffixes to reader names in `languages`, for example `".java": java` and `".go": go`. A custom suffix such as `".gosrc": go` uses the configured reader while keeping the original file path in the capture. The existing `include` paths and `exclude` globs still set the scope. When expanding an existing language map, give the new scope a fresh repository ID and capture directory so it starts with a consistent set of measurements.
+
 ### Capture a completed SonarQube scan
 
 Run this after trusted CI has finished a scan and while that revision is still the latest analysis of its project and branch. Set `SONAR_TOKEN` in the environment from a secret store. Supply an immutable configuration digest that covers analyzer and plugin versions, quality profiles and active rules, scanner flags, and analysis exclusions.
@@ -56,6 +58,8 @@ uv run sluice capture-sonar \
 ```
 
 Add `--branch` when the server provides branch analysis and CI scans a named branch. The adapter expects the v1 project analyses, file complexity, and issue search response formats with `issueStatuses`. Compatibility with the target SonarQube version and profile is a deployment check. Existing scanners or CI jobs own scan execution. Serialize captures with the project's scan stream so the analysis stays current during extraction. HTTPS is the default. For a local trial, opt in to HTTP on a numeric loopback address with `--allow-loopback-http`. [SonarQube Web API](https://docs.sonarsource.com/sonarqube-server/extension-guide/web-api) · [SonarQube project history](https://docs.sonarsource.com/sonarqube-server/project-administration/maintaining-project/managing-project-history)
+
+For Java and Go, Sonar captures from the matching quality profile supply findings and Sonar complexity observations just as they do for other languages. Use complete, revision-bound captures for both sides of a comparison. The re-check uses the findings from those captures and measures its own complexity with Lizard.
 
 The collector also accepts existing observations in its frozen fixture format. Supply a UTF-8 JSON object per revision named `<full-commit-sha>.json`. Schema 1 requires `schema`, `revision`, `analysis`, `scanner`, `profile`, `complete: true`, and `files`. Each file key is a repository-relative path. Each file value contains integer `complexity`, a map `issues` from rule ID to active count, and a list `excluded_issues` of manually accepted, suppressed, or otherwise incomparable rules. The producer is responsible for coverage and commit binding. Keep the envelope limited to IDs and numeric observations.
 
@@ -109,7 +113,9 @@ uv run --locked --extra sweep sluice recheck --repo "$CANDIDATE_CHECKOUT" \
   --commit "$CANDIDATE_COMMIT" --sonar-base "$BASE_CAPTURE" --sonar-candidate "$COMMIT_CAPTURE"
 ```
 
-The re-check reads Git blobs from the index or commit and uses the same threshold function as the skill. It measures Python, JavaScript and TypeScript with Lizard maximum function complexity, that complexity times churn over up to 20 first-parent commits, and extra occurrences of normalized four-line blocks. It recognizes extraction through moved code and a new direct call. Use full Git history or provide the complete churn window and its parent. A hotspot rise requires complete Sonar captures with matching profiles for the exact base and candidate, even if both have zero findings. The local candidate capture must carry the staged tree ID as its revision. CI compares a commit and its first parent.
+The re-check reads Git blobs from the index or commit and uses the same threshold function as the skill. Its default language map covers Python, JavaScript, TypeScript, Java and Go. Pass `--config repos.yaml` in place of `--repo` to use a configured language map and file scope. Add `--repo-id` when the config lists multiple repositories.
+
+The gate uses Lizard's maximum function complexity, that complexity times churn over up to 20 first-parent commits, and extra occurrences of normalized four-line blocks. It recognizes extraction through moved code and a new direct call. Use full Git history or provide the complete churn window and its parent. A hotspot rise requires complete Sonar captures with matching profiles for the exact base and candidate, even if both have zero findings. The local candidate capture must carry the staged tree ID as its revision. CI compares a commit and its first parent.
 
 A negative score exits nonzero unless the final commit-message trailer block includes exactly one `Sluice-Override: <approval_reference>` and `--approval` supplies the corresponding trusted owner record. That JSON record contains `owner`, `reason`, `approval_reference`, timezone-qualified `expiry`, `base` (the base commit), `candidate` (the candidate tree ID), and `triggers` (the exact file and rule entries from the failed check). Keep the approval source and CI check definition outside candidate control. The fixture tests verify the command's JSON verdict and exit status. Hosted enforcement depends on the repository's protection settings and trusted inputs.
 
@@ -137,8 +143,8 @@ The [paired replay guide](evals/README.md) covers GPT, Codex, and optional local
 | Whether saved evidence can change silently | Normal SQLite writes reject record mutation. Export verification detects a changed export against its saved digest. [Ledger tests](tests/test_pipeline.py) |
 | Whether captures stay tied to a revision | Simulated Sonar responses cover revision binding, incomplete or changing responses, and refusal to overwrite a saved capture. [Sonar adapter tests](tests/test_sonar.py) |
 | What an agent gets back from MCP | A real stdio call returns the expected locked `metric_deltas` and a well-formed `bundle_id`. The fixtures also cover scoping, unchanged index publishing, and response limits. [Locked fixture replay](tests/test_pilot_replay.py), [MCP tests](tests/test_mcp.py) |
-| Whether an override is required | `sluice recheck` blocks a threshold-breaching change and accepts the same Git tree with a valid trailer and trusted approval. Other fixtures cover the staged index, Sonar requirements, and extraction. [Re-check integration tests](tests/test_recheck.py) |
-| What the Lizard sweep reads | Lizard measures committed blobs and leaves matching captures alone on replay. [Lizard tests](tests/test_lizard_scan.py) |
+| Whether an override is required | `sluice recheck` blocks a threshold-breaching change in Python, JavaScript, TypeScript, Java, or Go and accepts the same Git tree with a valid trailer and trusted approval. Other fixtures cover configured file scopes, the staged index, Sonar requirements, and extraction. [Re-check integration tests](tests/test_recheck.py) |
+| What the Lizard sweep reads | Lizard measures committed blobs, including Java and Go and a configured custom suffix, and leaves matching captures alone on replay. [Lizard tests](tests/test_lizard_scan.py) |
 
 Development used a frozen 20-repository pilot. This release includes selected locked fixtures and an exploratory reviewer harness. The automated checks establish behavior on those fixtures. Reviewer decision impact, live retrieval precision, and fleet throughput require separate evaluation.
 
