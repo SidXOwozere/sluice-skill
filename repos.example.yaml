@@ -1,0 +1,12 @@
+repos:
+  - id: example
+    path: /absolute/path/to/repository
+    ref: main
+    snapshots: .local/captures/example
+    # Set "start" to a full first-parent Git SHA to bound the initial backfill.
+    # Set followup explicitly to match the intended scan cadence.
+    followup: 3
+    languages:
+      ".py": python
+      ".ts": typescript
+      ".rb": ruby

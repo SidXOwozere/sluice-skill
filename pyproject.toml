@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sluice-evidence"
+version = "0.1.0"
+description = "Deterministic code quality evidence for coding agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.30.0", "PyYAML==6.0.4"]
+
+[project.optional-dependencies]
+sweep = ["lizard==1.26.1"]
+
+[project.scripts]
+sluice = "sluice.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["sluice"]

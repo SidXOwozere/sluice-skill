@@ -1,0 +1,75 @@
+{
+  "repo": "sonarqube-antipattern-zod",
+  "path": "packages/zod/src/v4/core/schemas.ts",
+  "tip": "43f0ef43ff7ce8042f02ed92f21a6420ebe47aaa",
+  "hotspot": "556a105f85b7d18f4fa30bbad06adaa5c3fb928257cdfe9b70d851d895c3d23f",
+  "transition": "1689172d6a0705b6fe91de6ccf1e23770ab81a58041f751e82ce97a6cef6a442",
+  "records": [
+    {
+      "after": {
+        "artifact_sha256": "0aa6d3b0bc70874b8723efd36f9f60a6a6f56f8c5ca4617b8d7a405631bf3b5b",
+        "complexity": 873,
+        "hotspot": 142299,
+        "revision": "43f0ef43ff7ce8042f02ed92f21a6420ebe47aaa"
+      },
+      "before": {
+        "artifact_sha256": "754532f87da88a333ad2e54b359a9d706bcd64fd3b84a7dcab5e3a57ac683c7c",
+        "complexity": 838,
+        "hotspot": 74582,
+        "revision": "5c2b41f2d6f0f5b1fed1bfd66165b74580d60b82"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "1689172d6a0705b6fe91de6ccf1e23770ab81a58041f751e82ce97a6cef6a442",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 35,
+        "hotspot": 67717
+      },
+      "ordinal": 55,
+      "path": "packages/zod/src/v4/core/schemas.ts",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "fcf940e0ed1e00600e59b9be69c77df2693db39c69c64ffd4297be51c8a0d8d6",
+      "repo": "sonarqube-antipattern-zod",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "artifact_sha256": "0aa6d3b0bc70874b8723efd36f9f60a6a6f56f8c5ca4617b8d7a405631bf3b5b",
+      "at": "2026-11-22T12:43:41-08:00",
+      "churn": 163,
+      "complexity": 873,
+      "id": "556a105f85b7d18f4fa30bbad06adaa5c3fb928257cdfe9b70d851d895c3d23f",
+      "kind": "hotspot",
+      "language": "typescript",
+      "method": "sonarqube",
+      "path": "packages/zod/src/v4/core/schemas.ts",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "fcf940e0ed1e00600e59b9be69c77df2693db39c69c64ffd4297be51c8a0d8d6",
+      "repo": "sonarqube-antipattern-zod",
+      "revision": "43f0ef43ff7ce8042f02ed92f21a6420ebe47aaa",
+      "schema": 1,
+      "score": 142299,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "evidence_id": "1689172d6a0705b6fe91de6ccf1e23770ab81a58041f751e82ce97a6cef6a442",
+      "id": "b7b0c11d6750001b565eaffb40109c4b0e988711ed4d2cfac81a672ba4d6b9a7",
+      "kind": "evidence_subjects",
+      "names": [
+        "findIssue",
+        "handleExclusiveUnionResults",
+        "handleUnionResults",
+        "pushUnionIssues",
+        "sameIssue"
+      ],
+      "path": "packages/zod/src/v4/core/schemas.ts",
+      "policy": "bounded-diff-declarations-v1",
+      "repo": "sonarqube-antipattern-zod",
+      "schema": 1
+    }
+  ]
+}

@@ -1,0 +1,1976 @@
+{
+  "records": [
+    {
+      "after": {
+        "artifact_sha256": "7b79d7b39edfa5a20800eec6ffff0b71532829da3fc118312b41154085d536b3",
+        "complexity": 18,
+        "hotspot": 72,
+        "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce"
+      },
+      "before": {
+        "artifact_sha256": "b9e99828738e00f2630b0666217db63041773ac1c769ad9a079563dc771cd87d",
+        "complexity": 18,
+        "hotspot": 0,
+        "revision": "6f1b078537cf4ab14d0a7b29972c4e73f23a9011"
+      },
+      "findings": [
+        6,
+        6
+      ],
+      "id": "0159a0d91e34af2440b37c55e386345c9d55f9ed782c6d33ea5ae9b2f2aac132",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 72
+      },
+      "ordinal": 1,
+      "path": "src/_pytest/fixtures.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "62fd03f2a0867691b224024089da5f4cf96d50e7a64f626feee875429416fa0c",
+      "repo": "lizard-candidate-pytest-14742",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "artifact_sha256": "7fa7bc34accc632164b0e876cc74fba57e8e2956c5d63c7f7daa5e2bde7242f1",
+      "at": "2026-10-04T15:19:53-07:00",
+      "churn": 227,
+      "complexity": 604,
+      "id": "10fb8dce53d08d324123fd6c8bf17f77ac64515c7935d7b64c9d1dc1e4d2329b",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "src/click/core.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "192f942f9574a67f0f57f71b5b04abeeec8a05983ac0d3f816e002d9e20451c3",
+      "repo": "sonar-candidate-click-param-spec",
+      "revision": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "schema": 1,
+      "score": 137108,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "c59f92c2b9877f3f4d2eda2679337b2382b6daa472ad9646730894109dfa37d4",
+        "complexity": 328,
+        "hotspot": 1312,
+        "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce"
+      },
+      "before": {
+        "artifact_sha256": "9aadcfa430b12f5010d4e25967aa5b4d44301bd2f2beca3d6d3636ee3bd6db1e",
+        "complexity": 328,
+        "hotspot": 0,
+        "revision": "6f1b078537cf4ab14d0a7b29972c4e73f23a9011"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "143d462222658dfdbb1a7652a3fb075e55d2f5d8811031d08b6e8eb1c3cc056f",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 1312
+      },
+      "ordinal": 1,
+      "path": "src/_pytest/fixtures.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "71709687a7a075cb5971b61c5f3f346bf82f589b06f3434e62b3aff2af5b6cc1",
+      "repo": "sonar-candidate-pytest-14742",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "after": {
+        "artifact_sha256": "8316c93a2a1fbf3032451f1fad5f6f9446b8d4f8db703e230dd1a736f7e12bab",
+        "complexity": 220,
+        "hotspot": 82500,
+        "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362"
+      },
+      "before": {
+        "artifact_sha256": "b5b3c7cd021aa5bf85ed5ad401abf0608f03b399ff64ba2dd82a3222b4b57955",
+        "complexity": 276,
+        "hotspot": 0,
+        "revision": "6d680f13d2f4c1ae313b127b9c7f66bfd001f24f"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "14dc45e4f131b7e3306f43ef327f38168b33c90dfe3138b8bc40dd324e2d86d3",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": -56,
+        "hotspot": 82500
+      },
+      "ordinal": 1,
+      "path": "src/_pytest/python.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "99db88e1819a28e08ba7bdd5110a8836cd97f6f5c34b206a1affdb883bf9ebab",
+      "repo": "sonar-candidate-pytest-14856",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "artifact_sha256": "2bfb4ebe648bad66c71f8867e0f864a54179a98017d8361e3cfbd6d80b1f7e6d",
+      "at": "2021-12-29T10:06:05-07:00",
+      "churn": 3,
+      "complexity": 164,
+      "id": "15e91f6d1ef14a5066e43821f9b9c14c687e668c65e198d65356e023fd702e64",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "requests/utils.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "b2fbbf877683b760ad3fdf967aa61a09e7e54d26b1ec4ca39e83d6f682c74199",
+      "repo": "sonar-candidate-requests-5894",
+      "revision": "77d1e9aa3e000b40fdf93cfc355e1fe7cc52b6ac",
+      "schema": 1,
+      "score": 492,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "9265d4b961f632b1dbab93db8d6e650a646ca09f03385b201810e7d9730300b0",
+        "complexity": 162,
+        "hotspot": 4536,
+        "revision": "99b3b492418d0751ca960178d274f89805095e4c"
+      },
+      "before": {
+        "artifact_sha256": "0dc14eeb7e6359a3cc0d5ed47bcb63824cd3efb9cf636c3b51f8dc2ddf55a4aa",
+        "complexity": 157,
+        "hotspot": 0,
+        "revision": "590350f8d094c216051510ed1dd18fe871b53b72"
+      },
+      "findings": [
+        4,
+        4
+      ],
+      "id": "1604e882f2c8afa7102bcd8ecb9c26775cec4ee80e5d8666707e1c6364f9f97f",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 5,
+        "hotspot": 4536
+      },
+      "ordinal": 1,
+      "path": "requests/utils.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "2fdffbfdb17bff329664d3e48e2319bbc193b31fb9480afd2cdacf43149de45c",
+      "repo": "sonar-candidate-requests-5924",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "artifact_sha256": "5ae94bbddc2bfde620e20fe1fe18eaf95b09f6c785d4f564a107789630de3016",
+      "at": "2026-11-18T18:57:33Z",
+      "churn": 166,
+      "complexity": 491,
+      "id": "21fb39e8e99bfc695430241c2d513149f9240123ed95aa50e49d798ad76e0872",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "fastapi/routing.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "611e0b609076267210ad9ad4703bc21ed9d66f5a3cb22b2a7edbac1cdc150ded",
+      "repo": "sonar-candidate-fastapi-router-limits",
+      "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "schema": 1,
+      "score": 81506,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "artifact_sha256": "eb5b3990eabcecabfb8411ff3422603184ab1de7b109de8db416e87f7f5e881a",
+      "at": "2021-03-27T16:59:21+01:00",
+      "churn": 390,
+      "complexity": 6,
+      "id": "2501d372e90d9772c2f4624c08d2c48d3d51166f42c75549194c8c9ee3297ca6",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "pydantic/dataclasses.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "6391b036133bb8c6c95bdb2361f4f5f7e07335b4dcf0981af6080d1c0cc4f9e5",
+      "repo": "lizard-candidate-pydantic-dataclass-rewrite",
+      "revision": "feeee8186f032fab36fa66002dca75f99f7c1922",
+      "schema": 1,
+      "score": 2340,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "de19efe1fb05d13f04f11de2837cc00e31d89f7915f768fc818d716059daa613",
+        "complexity": 36,
+        "hotspot": 5976,
+        "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d"
+      },
+      "before": {
+        "artifact_sha256": "8a7ddfbb254dfcec0a32119f8e5739278674f782fa1d199d8d9e6ba565062ee1",
+        "complexity": 36,
+        "hotspot": 0,
+        "revision": "821d37eec1b8ef4cd00d8fac73ecdb54aa94c847"
+      },
+      "findings": [
+        38,
+        38
+      ],
+      "id": "25aa9b7e2a1f3ae09c496b94301e0b514a2310970e4b86df0bbb7a9d3d64a2eb",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 5976
+      },
+      "ordinal": 1,
+      "path": "fastapi/routing.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "95a2c05c24f390e293034d184fa7851460adabc4e314f23a1577422788a0b272",
+      "repo": "lizard-candidate-fastapi-router-limits",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "after": {
+        "artifact_sha256": "8316c93a2a1fbf3032451f1fad5f6f9446b8d4f8db703e230dd1a736f7e12bab",
+        "complexity": 345,
+        "hotspot": 690,
+        "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362"
+      },
+      "before": {
+        "artifact_sha256": "b5b3c7cd021aa5bf85ed5ad401abf0608f03b399ff64ba2dd82a3222b4b57955",
+        "complexity": 345,
+        "hotspot": 0,
+        "revision": "6d680f13d2f4c1ae313b127b9c7f66bfd001f24f"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "26695533b23651db62282e55cc4739e0d38b9f9d776200f1d5a6454d69f4ee93",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 690
+      },
+      "ordinal": 1,
+      "path": "src/_pytest/fixtures.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "99db88e1819a28e08ba7bdd5110a8836cd97f6f5c34b206a1affdb883bf9ebab",
+      "repo": "sonar-candidate-pytest-14856",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "artifact_sha256": "5ae94bbddc2bfde620e20fe1fe18eaf95b09f6c785d4f564a107789630de3016",
+      "at": "2026-11-18T18:57:33Z",
+      "churn": 109,
+      "complexity": 60,
+      "id": "3622507e1a9fb7790b2d71660dc06c860fa3c9b2015780d4be3c999558d224de",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "fastapi/applications.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "611e0b609076267210ad9ad4703bc21ed9d66f5a3cb22b2a7edbac1cdc150ded",
+      "repo": "sonar-candidate-fastapi-router-limits",
+      "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "schema": 1,
+      "score": 6540,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "evidence_id": "ff3eb4272d2bedcc8942c5b634b49bb2278b5e59b95288cf0d64f18352ffcf2a",
+      "id": "366e65f9909356953539205d7afac5627c3f872b0ba27c3970b34e9f3033210a",
+      "kind": "evidence_subjects",
+      "names": [
+        "BaseDatabaseSchemaEditor"
+      ],
+      "path": "django/db/backends/base/schema.py",
+      "policy": "bounded-diff-declarations-v1",
+      "repo": "sonar-candidate-django-alter-field",
+      "schema": 1
+    },
+    {
+      "artifact_sha256": "8316c93a2a1fbf3032451f1fad5f6f9446b8d4f8db703e230dd1a736f7e12bab",
+      "at": "2026-10-14T22:10:08+02:00",
+      "churn": 2,
+      "complexity": 345,
+      "id": "3908c504f9828e97bdc1049811d90259a07d145a4617d9899324b541230e49c7",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "src/_pytest/fixtures.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "99db88e1819a28e08ba7bdd5110a8836cd97f6f5c34b206a1affdb883bf9ebab",
+      "repo": "sonar-candidate-pytest-14856",
+      "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362",
+      "schema": 1,
+      "score": 690,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "artifact_sha256": "9c900ff1258e1c28f51109872007ac99ff1aed58732ff52c937a5b36cf84efe4",
+      "at": "2021-11-24T13:21:01-06:00",
+      "churn": 28,
+      "complexity": 18,
+      "id": "39c2f1ac72047626ad74797e4a2abee3a8c20536b8b9f84d8ca9c2324417ad24",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "requests/utils.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "502855bff4595e0c633760f59291a0eeaeccc76a49ce4f7174170e1c6c22b1c0",
+      "repo": "lizard-candidate-requests-5924",
+      "revision": "99b3b492418d0751ca960178d274f89805095e4c",
+      "schema": 1,
+      "score": 504,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "artifact_sha256": "8316c93a2a1fbf3032451f1fad5f6f9446b8d4f8db703e230dd1a736f7e12bab",
+      "at": "2026-10-14T22:10:08+02:00",
+      "churn": 375,
+      "complexity": 220,
+      "id": "3aca8d2221c50456316ce8a64c5bd4b0b957924f2fa2ee12fa19a6ea6711446e",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "src/_pytest/python.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "99db88e1819a28e08ba7bdd5110a8836cd97f6f5c34b206a1affdb883bf9ebab",
+      "repo": "sonar-candidate-pytest-14856",
+      "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362",
+      "schema": 1,
+      "score": 82500,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "evidence_id": "6811d8ba8382a431c76891bce4b3df3c7946983abe0dbc2e2e705eed90b9d6f8",
+      "id": "424b8c2ca53fd3472d872cb1b53987515b38983cddf86fb2f09457b994f4cb95",
+      "kind": "evidence_subjects",
+      "names": [
+        "Argument",
+        "Parameter",
+        "__init_subclass__",
+        "_echo_aborted",
+        "_outside_click_stacklevel",
+        "get_help_spec",
+        "human_readable_name",
+        "spec"
+      ],
+      "path": "src/click/core.py",
+      "policy": "bounded-diff-declarations-v1",
+      "repo": "sonar-candidate-click-param-spec",
+      "schema": 1
+    },
+    {
+      "after": {
+        "artifact_sha256": "5c902f923e23519a15297b115d0440703329ceb7b80ac6ef9e764f0b1a07621e",
+        "complexity": 18,
+        "hotspot": 54,
+        "revision": "77d1e9aa3e000b40fdf93cfc355e1fe7cc52b6ac"
+      },
+      "before": {
+        "artifact_sha256": "1285c2bc331a499c383f5f293c1e7eac4cc031f385917f1d78472da3105450da",
+        "complexity": 18,
+        "hotspot": 0,
+        "revision": "b0829a869081c2a6180db2cdc41a5676922becd0"
+      },
+      "findings": [
+        1,
+        1
+      ],
+      "id": "4a16d4022567a1e4e40c25b57ed2617af555c36eac65f34647d146f3a3b2b999",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 54
+      },
+      "ordinal": 1,
+      "path": "requests/utils.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "502855bff4595e0c633760f59291a0eeaeccc76a49ce4f7174170e1c6c22b1c0",
+      "repo": "lizard-candidate-requests-5894",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "evidence_id": "7c942727e7b59ba091a8cae2fc3a59200174b1ae118c6b6bc7de12fbed4e41f7",
+      "id": "4c704c5b62c250012dc83951100678615bd8c5692a7c06010d3a34aaaab8d1fc",
+      "kind": "evidence_subjects",
+      "names": [
+        "PydanticDataclass",
+        "__call__",
+        "__init__",
+        "__instancecheck__",
+        "_generate_pydantic_post_init",
+        "_get_validators",
+        "_process_class",
+        "_pydantic_post_init",
+        "_validate_dataclass",
+        "add_pydantic_validation_attributes",
+        "dataclass",
+        "is_builtin_dataclass",
+        "new_init",
+        "new_post_init",
+        "setattr_validate_assignment",
+        "wrap"
+      ],
+      "path": "pydantic/dataclasses.py",
+      "policy": "bounded-diff-declarations-v1",
+      "repo": "sonar-candidate-pydantic-dataclass-rewrite",
+      "schema": 1
+    },
+    {
+      "after": {
+        "artifact_sha256": "76d19a174c4e21d2ada310b448894ade9862f014937a1c4804d1f063654c01b8",
+        "complexity": 17,
+        "hotspot": 1751,
+        "revision": "d2e4a42ff410d92e88293f3552422a4a284c749b"
+      },
+      "before": {
+        "artifact_sha256": "fabfd242aacd0711499063daeceada20f0e6129ecaba84e44f69c37200db2be1",
+        "complexity": 17,
+        "hotspot": 0,
+        "revision": "25edc1e31360efba4f64c8c3c540bbbcfb7876da"
+      },
+      "findings": [
+        4,
+        3
+      ],
+      "id": "526fe1140b68af45872fc10969948a0c9de3335773972781f6535a1ab4690488",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 1751
+      },
+      "ordinal": 1,
+      "path": "src/click/types.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "183f8fd4ceda3a231e43330cbd558931625981dfdff57106971f62a7ac98edb5",
+      "repo": "lizard-candidate-click-guess-type",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "artifact_sha256": "f7a640f62020224b69cb61379e6c838cec233c294e0ba527cd3234d86df2e12c",
+      "at": "2026-10-04T15:19:53-07:00",
+      "churn": 227,
+      "complexity": 36,
+      "id": "58d007394f34d0ca34a9d94ef32ad70f99a69e0f568a50c2ae13c3f32112c468",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "src/click/core.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "183f8fd4ceda3a231e43330cbd558931625981dfdff57106971f62a7ac98edb5",
+      "repo": "lizard-candidate-click-param-spec",
+      "revision": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "schema": 1,
+      "score": 8172,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "7fa7bc34accc632164b0e876cc74fba57e8e2956c5d63c7f7daa5e2bde7242f1",
+        "complexity": 604,
+        "hotspot": 137108,
+        "revision": "2247b35ea1c47c727d7a06e51fa280e12a863ff6"
+      },
+      "before": {
+        "artifact_sha256": "9d3d39e8d2f21dedac30c75494587cfbf1f68c721cf0624a9a15341b2b13b9d8",
+        "complexity": 597,
+        "hotspot": 56118,
+        "revision": "06b2a678741131fd577ce170e23e5ca0aeba0309"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "6811d8ba8382a431c76891bce4b3df3c7946983abe0dbc2e2e705eed90b9d6f8",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 7,
+        "hotspot": 80990
+      },
+      "ordinal": 1,
+      "path": "src/click/core.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "192f942f9574a67f0f57f71b5b04abeeec8a05983ac0d3f816e002d9e20451c3",
+      "repo": "sonar-candidate-click-param-spec",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "artifact_sha256": "de19efe1fb05d13f04f11de2837cc00e31d89f7915f768fc818d716059daa613",
+      "at": "2026-11-18T18:57:33Z",
+      "churn": 109,
+      "complexity": 8,
+      "id": "694958ccc531f42c3eefc4a12358f7b3a34c3a7465d302878a2a46f3e2c04c93",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "fastapi/applications.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "95a2c05c24f390e293034d184fa7851460adabc4e314f23a1577422788a0b272",
+      "repo": "lizard-candidate-fastapi-router-limits",
+      "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "schema": 1,
+      "score": 872,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "2bfb4ebe648bad66c71f8867e0f864a54179a98017d8361e3cfbd6d80b1f7e6d",
+        "complexity": 164,
+        "hotspot": 492,
+        "revision": "77d1e9aa3e000b40fdf93cfc355e1fe7cc52b6ac"
+      },
+      "before": {
+        "artifact_sha256": "4625d0508cc1e84f510dc51f065621960cf8d73c13669c4d8ca6f4abddc2a0ce",
+        "complexity": 164,
+        "hotspot": 0,
+        "revision": "b0829a869081c2a6180db2cdc41a5676922becd0"
+      },
+      "findings": [
+        4,
+        4
+      ],
+      "id": "6b25c7f87b4ff99079f553b91e3ac5c7f66b6565ab5871855b7cbdcfe1e5fbaa",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 492
+      },
+      "ordinal": 1,
+      "path": "requests/utils.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "b2fbbf877683b760ad3fdf967aa61a09e7e54d26b1ec4ca39e83d6f682c74199",
+      "repo": "sonar-candidate-requests-5894",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "after": {
+        "artifact_sha256": "f7a640f62020224b69cb61379e6c838cec233c294e0ba527cd3234d86df2e12c",
+        "complexity": 36,
+        "hotspot": 8172,
+        "revision": "2247b35ea1c47c727d7a06e51fa280e12a863ff6"
+      },
+      "before": {
+        "artifact_sha256": "e9f16ffc309da7049690a8e811b26e4d45e3db7f9d7dd35179b5f6ed503ce1ad",
+        "complexity": 36,
+        "hotspot": 3384,
+        "revision": "06b2a678741131fd577ce170e23e5ca0aeba0309"
+      },
+      "findings": [
+        15,
+        15
+      ],
+      "id": "6c6d890942a8b8e02ef928c2e81599984b62ccc5e27be1e95de727f1897d3b57",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 4788
+      },
+      "ordinal": 1,
+      "path": "src/click/core.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "183f8fd4ceda3a231e43330cbd558931625981dfdff57106971f62a7ac98edb5",
+      "repo": "lizard-candidate-click-param-spec",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "artifact_sha256": "2421b3aa1d207b8b75e162d6905aec5e0d01c152b9d8ce54c57e53818dca0539",
+      "at": "2026-10-14T22:10:08+02:00",
+      "churn": 2,
+      "complexity": 18,
+      "id": "6c75f2854040083faa17f5447ab035cb003d547be601a760a4e21dfba2b911f6",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "src/_pytest/fixtures.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "62fd03f2a0867691b224024089da5f4cf96d50e7a64f626feee875429416fa0c",
+      "repo": "lizard-candidate-pytest-14856",
+      "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362",
+      "schema": 1,
+      "score": 36,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "artifact_sha256": "7b79d7b39edfa5a20800eec6ffff0b71532829da3fc118312b41154085d536b3",
+      "at": "2026-07-23T12:03:12+02:00",
+      "churn": 4,
+      "complexity": 18,
+      "id": "749543c385c3beff9cdde475b61e5025a3aac11b42aa4db75dd18f5401c01ce1",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "src/_pytest/fixtures.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "62fd03f2a0867691b224024089da5f4cf96d50e7a64f626feee875429416fa0c",
+      "repo": "lizard-candidate-pytest-14742",
+      "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce",
+      "schema": 1,
+      "score": 72,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "7ddacf67002c7910c13b1077c9cab7666e14eef2806b8106c1411ac3eeb71621",
+        "complexity": 98,
+        "hotspot": 980,
+        "revision": "64edef37e7b419dd584307d84650a192fb47dc4c"
+      },
+      "before": {
+        "artifact_sha256": "405a0db6a95018af5d2d33612fa4c638a7c12a43b3176bc857f9ed1850476dab",
+        "complexity": 94,
+        "hotspot": 0,
+        "revision": "9cb2cba6fc7f71ed768aed8cbc32e7447ecb0be8"
+      },
+      "findings": [
+        20,
+        20
+      ],
+      "id": "7b8fe06088418c697793635cfec95d6d5c601fc51e0b85009ca03bf03e1fc9b3",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 4,
+        "hotspot": 980
+      },
+      "ordinal": 1,
+      "path": "django/db/backends/base/schema.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "b895d00a67935b0882a4d7998adb8dc20172ab8c49a9d2da2fc9718d17cb69f9",
+      "repo": "lizard-candidate-django-alter-field",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "after": {
+        "artifact_sha256": "2e66aa0f7a3c8f258ca84fb2e9ac0a5405f1a90f10b96d6eeea6d7d266f68329",
+        "complexity": 44,
+        "hotspot": 17160,
+        "revision": "feeee8186f032fab36fa66002dca75f99f7c1922"
+      },
+      "before": {
+        "artifact_sha256": "3655031d80fcd046aa1f592dfddbf50232961dde88f8134df4e393af91f944fa",
+        "complexity": 39,
+        "hotspot": 0,
+        "revision": "4ec6c5290528c32155d9aea0d996ddbf9e34d776"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "7c942727e7b59ba091a8cae2fc3a59200174b1ae118c6b6bc7de12fbed4e41f7",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 5,
+        "hotspot": 17160
+      },
+      "ordinal": 1,
+      "path": "pydantic/dataclasses.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "cc81a45ad39961aa9971a2a566b0fef8ba19fbd4cb624332d86e7d0a7d174b1b",
+      "repo": "sonar-candidate-pydantic-dataclass-rewrite",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "artifact_sha256": "c59f92c2b9877f3f4d2eda2679337b2382b6daa472ad9646730894109dfa37d4",
+      "at": "2026-07-23T12:03:12+02:00",
+      "churn": 25,
+      "complexity": 275,
+      "id": "87e6622eb401d53be9bad60e91079de7f9078a0552dff8531a5a6865d2daf409",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "src/_pytest/python.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "71709687a7a075cb5971b61c5f3f346bf82f589b06f3434e62b3aff2af5b6cc1",
+      "repo": "sonar-candidate-pytest-14742",
+      "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce",
+      "schema": 1,
+      "score": 6875,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "2421b3aa1d207b8b75e162d6905aec5e0d01c152b9d8ce54c57e53818dca0539",
+        "complexity": 18,
+        "hotspot": 36,
+        "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362"
+      },
+      "before": {
+        "artifact_sha256": "0fd2101c6d8b262f3ff03d1a3fea5cd42dc11657a86ca5163426c7e2d585f068",
+        "complexity": 18,
+        "hotspot": 0,
+        "revision": "6d680f13d2f4c1ae313b127b9c7f66bfd001f24f"
+      },
+      "findings": [
+        6,
+        6
+      ],
+      "id": "9170f75af8bbc148da698a55e83918a528547e8ab73678d7a662b6a4d86039ee",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 36
+      },
+      "ordinal": 1,
+      "path": "src/_pytest/fixtures.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "62fd03f2a0867691b224024089da5f4cf96d50e7a64f626feee875429416fa0c",
+      "repo": "lizard-candidate-pytest-14856",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "evidence_id": "ee202ea56fbcec2a1f06cdb51d1cfabb5bf0947ca1c9cbf8d9c8d695caa73cdf",
+      "id": "a4b6e4531fa4fed8317e92ed89dba0d349d73092fcf2bec8508394ee9f493826",
+      "kind": "evidence_subjects",
+      "names": [
+        "CallSpec",
+        "CallSpec2",
+        "Function",
+        "FunctionDefinition",
+        "IdMaker",
+        "Metafunc",
+        "__getattr__"
+      ],
+      "path": "src/_pytest/python.py",
+      "policy": "bounded-diff-declarations-v1",
+      "repo": "sonar-candidate-pytest-14742",
+      "schema": 1
+    },
+    {
+      "artifact_sha256": "9265d4b961f632b1dbab93db8d6e650a646ca09f03385b201810e7d9730300b0",
+      "at": "2021-11-24T13:21:01-06:00",
+      "churn": 24,
+      "complexity": 103,
+      "id": "a6043fab7fb6864e3f19f9d90e08cb2f4667c55eb4d14d2d4ba3f4ae8989750c",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "requests/sessions.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "2fdffbfdb17bff329664d3e48e2319bbc193b31fb9480afd2cdacf43149de45c",
+      "repo": "sonar-candidate-requests-5924",
+      "revision": "99b3b492418d0751ca960178d274f89805095e4c",
+      "schema": 1,
+      "score": 2472,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "artifact_sha256": "76d19a174c4e21d2ada310b448894ade9862f014937a1c4804d1f063654c01b8",
+      "at": "2026-04-30T00:10:44+01:00",
+      "churn": 103,
+      "complexity": 17,
+      "id": "a8e39adda893c4c389b66c7e23482c504896e274020bc9760561c967c0516691",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "src/click/types.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "183f8fd4ceda3a231e43330cbd558931625981dfdff57106971f62a7ac98edb5",
+      "repo": "lizard-candidate-click-guess-type",
+      "revision": "d2e4a42ff410d92e88293f3552422a4a284c749b",
+      "schema": 1,
+      "score": 1751,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "artifact_sha256": "2e66aa0f7a3c8f258ca84fb2e9ac0a5405f1a90f10b96d6eeea6d7d266f68329",
+      "at": "2021-03-27T16:59:21+01:00",
+      "churn": 390,
+      "complexity": 44,
+      "id": "ac05e210518a9df635ccc84be2d647cc347f95435dc8f2429dec90e9e7d72297",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "pydantic/dataclasses.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "cc81a45ad39961aa9971a2a566b0fef8ba19fbd4cb624332d86e7d0a7d174b1b",
+      "repo": "sonar-candidate-pydantic-dataclass-rewrite",
+      "revision": "feeee8186f032fab36fa66002dca75f99f7c1922",
+      "schema": 1,
+      "score": 17160,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "artifact_sha256": "9265d4b961f632b1dbab93db8d6e650a646ca09f03385b201810e7d9730300b0",
+      "at": "2021-11-24T13:21:01-06:00",
+      "churn": 28,
+      "complexity": 162,
+      "id": "af65298ab4559d7b81098c2590e8dace23e547f001364611ee2d01c924b98d6a",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "requests/utils.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "2fdffbfdb17bff329664d3e48e2319bbc193b31fb9480afd2cdacf43149de45c",
+      "repo": "sonar-candidate-requests-5924",
+      "revision": "99b3b492418d0751ca960178d274f89805095e4c",
+      "schema": 1,
+      "score": 4536,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "artifact_sha256": "89c394cbb3130a810e775dddb08a0ab9bb1ebd58f7400a8fe09322e85af548e7",
+      "at": "2026-09-16T10:50:58+02:00",
+      "churn": 10,
+      "complexity": 465,
+      "id": "b0c34ec0f0c7235baa325982ce4ad645e96ed87eeb3453c504d5e68b97239dfa",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "django/db/backends/base/schema.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "2ea93ee2901144dd879c60e7c0c47aeadb284187cd417c22da9d1377d1057383",
+      "repo": "sonar-candidate-django-alter-field",
+      "revision": "64edef37e7b419dd584307d84650a192fb47dc4c",
+      "schema": 1,
+      "score": 4650,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "9c900ff1258e1c28f51109872007ac99ff1aed58732ff52c937a5b36cf84efe4",
+        "complexity": 15,
+        "hotspot": 360,
+        "revision": "99b3b492418d0751ca960178d274f89805095e4c"
+      },
+      "before": {
+        "artifact_sha256": "6244cb394acc64562c979a10b839c8ee161088c8d21e7ae19e71fd5ce8ef6e8b",
+        "complexity": 15,
+        "hotspot": 0,
+        "revision": "590350f8d094c216051510ed1dd18fe871b53b72"
+      },
+      "findings": [
+        3,
+        3
+      ],
+      "id": "b1e2c412bc7bd36d1e4a460af60dffb38085974408e2988106fca9a1bcc19bf9",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 360
+      },
+      "ordinal": 1,
+      "path": "requests/sessions.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "502855bff4595e0c633760f59291a0eeaeccc76a49ce4f7174170e1c6c22b1c0",
+      "repo": "lizard-candidate-requests-5924",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "after": {
+        "artifact_sha256": "5ae94bbddc2bfde620e20fe1fe18eaf95b09f6c785d4f564a107789630de3016",
+        "complexity": 491,
+        "hotspot": 81506,
+        "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d"
+      },
+      "before": {
+        "artifact_sha256": "4d0e1c5ca394decdf24e262057ce6a46185a4a929388bbc109c8213306a4f632",
+        "complexity": 486,
+        "hotspot": 0,
+        "revision": "821d37eec1b8ef4cd00d8fac73ecdb54aa94c847"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "bc7a2cf6be134bdd17089a301c4eeb69365bb1412252f715046e60c30533f18d",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 5,
+        "hotspot": 81506
+      },
+      "ordinal": 1,
+      "path": "fastapi/routing.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "611e0b609076267210ad9ad4703bc21ed9d66f5a3cb22b2a7edbac1cdc150ded",
+      "repo": "sonar-candidate-fastapi-router-limits",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "artifact_sha256": "9c900ff1258e1c28f51109872007ac99ff1aed58732ff52c937a5b36cf84efe4",
+      "at": "2021-11-24T13:21:01-06:00",
+      "churn": 24,
+      "complexity": 15,
+      "id": "bd3010f9dd40a8a1daf7dc89a2c23d5d31ad65e3f9ae5711575473c97d8c1aa0",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "requests/sessions.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "502855bff4595e0c633760f59291a0eeaeccc76a49ce4f7174170e1c6c22b1c0",
+      "repo": "lizard-candidate-requests-5924",
+      "revision": "99b3b492418d0751ca960178d274f89805095e4c",
+      "schema": 1,
+      "score": 360,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "eb5b3990eabcecabfb8411ff3422603184ab1de7b109de8db416e87f7f5e881a",
+        "complexity": 6,
+        "hotspot": 2340,
+        "revision": "feeee8186f032fab36fa66002dca75f99f7c1922"
+      },
+      "before": {
+        "artifact_sha256": "08e5f9b35f6c19deed370dcdef49b09af8f56eef034ac3b7f8acea9b2029e586",
+        "complexity": 12,
+        "hotspot": 0,
+        "revision": "4ec6c5290528c32155d9aea0d996ddbf9e34d776"
+      },
+      "findings": [
+        5,
+        3
+      ],
+      "id": "c1a6262671b2d93156cd8843cf3326218fb36e0842b690b2d93e4440999ce3b5",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": -6,
+        "hotspot": 2340
+      },
+      "ordinal": 1,
+      "path": "pydantic/dataclasses.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "6391b036133bb8c6c95bdb2361f4f5f7e07335b4dcf0981af6080d1c0cc4f9e5",
+      "repo": "lizard-candidate-pydantic-dataclass-rewrite",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "artifact_sha256": "5c902f923e23519a15297b115d0440703329ceb7b80ac6ef9e764f0b1a07621e",
+      "at": "2021-12-29T10:06:05-07:00",
+      "churn": 3,
+      "complexity": 18,
+      "id": "c3c53e4ab19e8b52df4e5b4e24384a19add379d1a079f12b36f5b7e1ac3093d8",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "requests/utils.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "502855bff4595e0c633760f59291a0eeaeccc76a49ce4f7174170e1c6c22b1c0",
+      "repo": "lizard-candidate-requests-5894",
+      "revision": "77d1e9aa3e000b40fdf93cfc355e1fe7cc52b6ac",
+      "schema": 1,
+      "score": 54,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "9265d4b961f632b1dbab93db8d6e650a646ca09f03385b201810e7d9730300b0",
+        "complexity": 103,
+        "hotspot": 2472,
+        "revision": "99b3b492418d0751ca960178d274f89805095e4c"
+      },
+      "before": {
+        "artifact_sha256": "0dc14eeb7e6359a3cc0d5ed47bcb63824cd3efb9cf636c3b51f8dc2ddf55a4aa",
+        "complexity": 106,
+        "hotspot": 0,
+        "revision": "590350f8d094c216051510ed1dd18fe871b53b72"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "cd976d18f0fbe807f3e264560f7b5da71a8e670def807d62221bd11c3f7af6f1",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": -3,
+        "hotspot": 2472
+      },
+      "ordinal": 1,
+      "path": "requests/sessions.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "2fdffbfdb17bff329664d3e48e2319bbc193b31fb9480afd2cdacf43149de45c",
+      "repo": "sonar-candidate-requests-5924",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "artifact_sha256": "7b79d7b39edfa5a20800eec6ffff0b71532829da3fc118312b41154085d536b3",
+      "at": "2026-07-23T12:03:12+02:00",
+      "churn": 25,
+      "complexity": 21,
+      "id": "cebf39ad95a465bc1436b83c1194df2f348d1243c7873f3a3731385edae1dfc4",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "src/_pytest/python.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "62fd03f2a0867691b224024089da5f4cf96d50e7a64f626feee875429416fa0c",
+      "repo": "lizard-candidate-pytest-14742",
+      "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce",
+      "schema": 1,
+      "score": 525,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "artifact_sha256": "7ddacf67002c7910c13b1077c9cab7666e14eef2806b8106c1411ac3eeb71621",
+      "at": "2026-09-16T10:50:58+02:00",
+      "churn": 10,
+      "complexity": 98,
+      "id": "cf5e979646b7312c300c5a14326ac60affa29d07a2bdafc72d6d32561f46e565",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "django/db/backends/base/schema.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "b895d00a67935b0882a4d7998adb8dc20172ab8c49a9d2da2fc9718d17cb69f9",
+      "repo": "lizard-candidate-django-alter-field",
+      "revision": "64edef37e7b419dd584307d84650a192fb47dc4c",
+      "schema": 1,
+      "score": 980,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "9c900ff1258e1c28f51109872007ac99ff1aed58732ff52c937a5b36cf84efe4",
+        "complexity": 18,
+        "hotspot": 504,
+        "revision": "99b3b492418d0751ca960178d274f89805095e4c"
+      },
+      "before": {
+        "artifact_sha256": "6244cb394acc64562c979a10b839c8ee161088c8d21e7ae19e71fd5ce8ef6e8b",
+        "complexity": 18,
+        "hotspot": 0,
+        "revision": "590350f8d094c216051510ed1dd18fe871b53b72"
+      },
+      "findings": [
+        1,
+        1
+      ],
+      "id": "d11cb4243252389115bfb5b0da9985de0a901f721468250dd675baa0107a6153",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 504
+      },
+      "ordinal": 1,
+      "path": "requests/utils.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "502855bff4595e0c633760f59291a0eeaeccc76a49ce4f7174170e1c6c22b1c0",
+      "repo": "lizard-candidate-requests-5924",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "artifact_sha256": "c59f92c2b9877f3f4d2eda2679337b2382b6daa472ad9646730894109dfa37d4",
+      "at": "2026-07-23T12:03:12+02:00",
+      "churn": 4,
+      "complexity": 328,
+      "id": "d339a6d9a0f81e9c6f98abea373d68ff306273cdefd2519b82bc283fcca1f62a",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "src/_pytest/fixtures.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "71709687a7a075cb5971b61c5f3f346bf82f589b06f3434e62b3aff2af5b6cc1",
+      "repo": "sonar-candidate-pytest-14742",
+      "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce",
+      "schema": 1,
+      "score": 1312,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "de19efe1fb05d13f04f11de2837cc00e31d89f7915f768fc818d716059daa613",
+        "complexity": 8,
+        "hotspot": 872,
+        "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d"
+      },
+      "before": {
+        "artifact_sha256": "8a7ddfbb254dfcec0a32119f8e5739278674f782fa1d199d8d9e6ba565062ee1",
+        "complexity": 8,
+        "hotspot": 0,
+        "revision": "821d37eec1b8ef4cd00d8fac73ecdb54aa94c847"
+      },
+      "findings": [
+        23,
+        23
+      ],
+      "id": "d936fe7080b5065316a4724629c30617c65fe75f6213f225a277f72ac6779d58",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 872
+      },
+      "ordinal": 1,
+      "path": "fastapi/applications.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "95a2c05c24f390e293034d184fa7851460adabc4e314f23a1577422788a0b272",
+      "repo": "lizard-candidate-fastapi-router-limits",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "after": {
+        "artifact_sha256": "8f377430ed3a181353435a55c10ab83f9317def4521bcd668afec885d28f5ec5",
+        "complexity": 165,
+        "hotspot": 16995,
+        "revision": "d2e4a42ff410d92e88293f3552422a4a284c749b"
+      },
+      "before": {
+        "artifact_sha256": "fa438bc6a1309e0f0d5c1f6c05e3c6a2fd0cb79ad0429eab9f4689017ce01ea7",
+        "complexity": 161,
+        "hotspot": 0,
+        "revision": "25edc1e31360efba4f64c8c3c540bbbcfb7876da"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "dcc66fff49f969831144839addc9ccb91e29bf99cdd60d370df876f22a525a02",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 4,
+        "hotspot": 16995
+      },
+      "ordinal": 1,
+      "path": "src/click/types.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "432c23f3a92bee7ba8ba83d9c47ff422481132c492a210d74d963f30a2a38bd7",
+      "repo": "sonar-candidate-click-guess-type",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "evidence_id": "bc7a2cf6be134bdd17089a301c4eeb69365bb1412252f715046e60c30533f18d",
+      "id": "df8a99ac82f2f2ad18ab8edf4093ba3988f114d9e0054fdb63a6e3fec9590fa6",
+      "kind": "evidence_subjects",
+      "names": [
+        "APIRoute",
+        "APIRouter",
+        "_IncludedRouter",
+        "_RouterIncludeContext",
+        "_apply_router_form_limits",
+        "_get_fastapi_scope",
+        "_resolve_form_limits",
+        "_update_scope",
+        "get_request_handler"
+      ],
+      "path": "fastapi/routing.py",
+      "policy": "bounded-diff-declarations-v1",
+      "repo": "sonar-candidate-fastapi-router-limits",
+      "schema": 1
+    },
+    {
+      "artifact_sha256": "8f377430ed3a181353435a55c10ab83f9317def4521bcd668afec885d28f5ec5",
+      "at": "2026-04-30T00:10:44+01:00",
+      "churn": 103,
+      "complexity": 165,
+      "id": "e018aa5d1e1eab81db9b3dd6688c938623e7b5103c1b80d77d155a572bfbfcef",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "sonarqube",
+      "path": "src/click/types.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "432c23f3a92bee7ba8ba83d9c47ff422481132c492a210d74d963f30a2a38bd7",
+      "repo": "sonar-candidate-click-guess-type",
+      "revision": "d2e4a42ff410d92e88293f3552422a4a284c749b",
+      "schema": 1,
+      "score": 16995,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "2421b3aa1d207b8b75e162d6905aec5e0d01c152b9d8ce54c57e53818dca0539",
+        "complexity": 21,
+        "hotspot": 7875,
+        "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362"
+      },
+      "before": {
+        "artifact_sha256": "0fd2101c6d8b262f3ff03d1a3fea5cd42dc11657a86ca5163426c7e2d585f068",
+        "complexity": 21,
+        "hotspot": 0,
+        "revision": "6d680f13d2f4c1ae313b127b9c7f66bfd001f24f"
+      },
+      "findings": [
+        8,
+        7
+      ],
+      "id": "e1e5eba21a704da233e95a58a45c0728ce9163617a196612057819312714e012",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 7875
+      },
+      "ordinal": 1,
+      "path": "src/_pytest/python.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "62fd03f2a0867691b224024089da5f4cf96d50e7a64f626feee875429416fa0c",
+      "repo": "lizard-candidate-pytest-14856",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "artifact_sha256": "2421b3aa1d207b8b75e162d6905aec5e0d01c152b9d8ce54c57e53818dca0539",
+      "at": "2026-10-14T22:10:08+02:00",
+      "churn": 375,
+      "complexity": 21,
+      "id": "ea0e924598aed54b4f0d212311ab82b547c1c6c55d67d955b605a254c27c264f",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "src/_pytest/python.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "62fd03f2a0867691b224024089da5f4cf96d50e7a64f626feee875429416fa0c",
+      "repo": "lizard-candidate-pytest-14856",
+      "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362",
+      "schema": 1,
+      "score": 7875,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "5ae94bbddc2bfde620e20fe1fe18eaf95b09f6c785d4f564a107789630de3016",
+        "complexity": 60,
+        "hotspot": 6540,
+        "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d"
+      },
+      "before": {
+        "artifact_sha256": "4d0e1c5ca394decdf24e262057ce6a46185a4a929388bbc109c8213306a4f632",
+        "complexity": 60,
+        "hotspot": 0,
+        "revision": "821d37eec1b8ef4cd00d8fac73ecdb54aa94c847"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "ec3eabc58692ec2b47701b602c69968f5f04c2c6e93424238eecb87e172b78ce",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 6540
+      },
+      "ordinal": 1,
+      "path": "fastapi/applications.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "611e0b609076267210ad9ad4703bc21ed9d66f5a3cb22b2a7edbac1cdc150ded",
+      "repo": "sonar-candidate-fastapi-router-limits",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "after": {
+        "artifact_sha256": "c59f92c2b9877f3f4d2eda2679337b2382b6daa472ad9646730894109dfa37d4",
+        "complexity": 275,
+        "hotspot": 6875,
+        "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce"
+      },
+      "before": {
+        "artifact_sha256": "9aadcfa430b12f5010d4e25967aa5b4d44301bd2f2beca3d6d3636ee3bd6db1e",
+        "complexity": 272,
+        "hotspot": 0,
+        "revision": "6f1b078537cf4ab14d0a7b29972c4e73f23a9011"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "ee202ea56fbcec2a1f06cdb51d1cfabb5bf0947ca1c9cbf8d9c8d695caa73cdf",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 3,
+        "hotspot": 6875
+      },
+      "ordinal": 1,
+      "path": "src/_pytest/python.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "71709687a7a075cb5971b61c5f3f346bf82f589b06f3434e62b3aff2af5b6cc1",
+      "repo": "sonar-candidate-pytest-14742",
+      "schema": 1,
+      "source": "sonarqube"
+    },
+    {
+      "evidence_id": "dcc66fff49f969831144839addc9ccb91e29bf99cdd60d370df876f22a525a02",
+      "id": "f6e2101e2967ca8b51993c7f00ed8d756f520c8fad74a7fd82a4153b53382eab",
+      "kind": "evidence_subjects",
+      "names": [
+        "Tuple",
+        "_guess_type",
+        "convert_type"
+      ],
+      "path": "src/click/types.py",
+      "policy": "bounded-diff-declarations-v1",
+      "repo": "sonar-candidate-click-guess-type",
+      "schema": 1
+    },
+    {
+      "artifact_sha256": "de19efe1fb05d13f04f11de2837cc00e31d89f7915f768fc818d716059daa613",
+      "at": "2026-11-18T18:57:33Z",
+      "churn": 166,
+      "complexity": 36,
+      "id": "fc7109dfa9ca7bc50734acd937c0d519b4538885b4b71f7210d6c52033e1a68c",
+      "kind": "hotspot",
+      "language": "python",
+      "method": "lizard",
+      "path": "fastapi/routing.py",
+      "policy": "first-parent-file-rule-v1",
+      "profile": "95a2c05c24f390e293034d184fa7851460adabc4e314f23a1577422788a0b272",
+      "repo": "lizard-candidate-fastapi-router-limits",
+      "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "schema": 1,
+      "score": 5976,
+      "source": "scanner",
+      "window": 20
+    },
+    {
+      "after": {
+        "artifact_sha256": "7b79d7b39edfa5a20800eec6ffff0b71532829da3fc118312b41154085d536b3",
+        "complexity": 21,
+        "hotspot": 525,
+        "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce"
+      },
+      "before": {
+        "artifact_sha256": "b9e99828738e00f2630b0666217db63041773ac1c769ad9a079563dc771cd87d",
+        "complexity": 21,
+        "hotspot": 0,
+        "revision": "6f1b078537cf4ab14d0a7b29972c4e73f23a9011"
+      },
+      "findings": [
+        8,
+        8
+      ],
+      "id": "fd05ae81d76b1ac6c4e55b2409af7681b996d8e796a8afd523c80441c6d0be3b",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 0,
+        "hotspot": 525
+      },
+      "ordinal": 1,
+      "path": "src/_pytest/python.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "62fd03f2a0867691b224024089da5f4cf96d50e7a64f626feee875429416fa0c",
+      "repo": "lizard-candidate-pytest-14742",
+      "schema": 1,
+      "source": "lizard"
+    },
+    {
+      "after": {
+        "artifact_sha256": "89c394cbb3130a810e775dddb08a0ab9bb1ebd58f7400a8fe09322e85af548e7",
+        "complexity": 465,
+        "hotspot": 4650,
+        "revision": "64edef37e7b419dd584307d84650a192fb47dc4c"
+      },
+      "before": {
+        "artifact_sha256": "65490f62b0f72f30a6f48c261edc77349e44dfd3649aa57784363bbcbf453d34",
+        "complexity": 462,
+        "hotspot": 0,
+        "revision": "9cb2cba6fc7f71ed768aed8cbc32e7447ecb0be8"
+      },
+      "findings": [
+        0,
+        0
+      ],
+      "id": "ff3eb4272d2bedcc8942c5b634b49bb2278b5e59b95288cf0d64f18352ffcf2a",
+      "kind": "metric_change",
+      "metric_deltas": {
+        "complexity": 3,
+        "hotspot": 4650
+      },
+      "ordinal": 1,
+      "path": "django/db/backends/base/schema.py",
+      "policy": "adjacent-comparable-deltas-v1",
+      "profile": "2ea93ee2901144dd879c60e7c0c47aeadb284187cd417c22da9d1377d1057383",
+      "repo": "sonar-candidate-django-alter-field",
+      "schema": 1,
+      "source": "sonarqube"
+    }
+  ],
+  "bindings": {
+    "lizard-candidate-requests-5924": {
+      "tip": "99b3b492418d0751ca960178d274f89805095e4c",
+      "paths": {
+        "requests/sessions.py": "bd3010f9dd40a8a1daf7dc89a2c23d5d31ad65e3f9ae5711575473c97d8c1aa0",
+        "requests/utils.py": "39c2f1ac72047626ad74797e4a2abee3a8c20536b8b9f84d8ca9c2324417ad24"
+      }
+    },
+    "sonar-candidate-requests-5924": {
+      "tip": "99b3b492418d0751ca960178d274f89805095e4c",
+      "paths": {
+        "requests/sessions.py": "a6043fab7fb6864e3f19f9d90e08cb2f4667c55eb4d14d2d4ba3f4ae8989750c",
+        "requests/utils.py": "af65298ab4559d7b81098c2590e8dace23e547f001364611ee2d01c924b98d6a"
+      }
+    },
+    "lizard-candidate-requests-5894": {
+      "tip": "77d1e9aa3e000b40fdf93cfc355e1fe7cc52b6ac",
+      "paths": {
+        "requests/utils.py": "c3c53e4ab19e8b52df4e5b4e24384a19add379d1a079f12b36f5b7e1ac3093d8"
+      }
+    },
+    "sonar-candidate-requests-5894": {
+      "tip": "77d1e9aa3e000b40fdf93cfc355e1fe7cc52b6ac",
+      "paths": {
+        "requests/utils.py": "15e91f6d1ef14a5066e43821f9b9c14c687e668c65e198d65356e023fd702e64"
+      }
+    },
+    "lizard-candidate-pytest-14856": {
+      "tip": "f1865ac07f713d7a2978bcac1e0061b10a787362",
+      "paths": {
+        "src/_pytest/python.py": "ea0e924598aed54b4f0d212311ab82b547c1c6c55d67d955b605a254c27c264f",
+        "src/_pytest/fixtures.py": "6c75f2854040083faa17f5447ab035cb003d547be601a760a4e21dfba2b911f6"
+      }
+    },
+    "sonar-candidate-pytest-14856": {
+      "tip": "f1865ac07f713d7a2978bcac1e0061b10a787362",
+      "paths": {
+        "src/_pytest/python.py": "3aca8d2221c50456316ce8a64c5bd4b0b957924f2fa2ee12fa19a6ea6711446e",
+        "src/_pytest/fixtures.py": "3908c504f9828e97bdc1049811d90259a07d145a4617d9899324b541230e49c7"
+      }
+    },
+    "lizard-candidate-pytest-14742": {
+      "tip": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce",
+      "paths": {
+        "src/_pytest/python.py": "cebf39ad95a465bc1436b83c1194df2f348d1243c7873f3a3731385edae1dfc4",
+        "src/_pytest/fixtures.py": "749543c385c3beff9cdde475b61e5025a3aac11b42aa4db75dd18f5401c01ce1"
+      }
+    },
+    "sonar-candidate-pytest-14742": {
+      "tip": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce",
+      "paths": {
+        "src/_pytest/python.py": "87e6622eb401d53be9bad60e91079de7f9078a0552dff8531a5a6865d2daf409",
+        "src/_pytest/fixtures.py": "d339a6d9a0f81e9c6f98abea373d68ff306273cdefd2519b82bc283fcca1f62a"
+      }
+    },
+    "lizard-candidate-fastapi-router-limits": {
+      "tip": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "paths": {
+        "fastapi/routing.py": "fc7109dfa9ca7bc50734acd937c0d519b4538885b4b71f7210d6c52033e1a68c",
+        "fastapi/applications.py": "694958ccc531f42c3eefc4a12358f7b3a34c3a7465d302878a2a46f3e2c04c93"
+      }
+    },
+    "sonar-candidate-fastapi-router-limits": {
+      "tip": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "paths": {
+        "fastapi/routing.py": "21fb39e8e99bfc695430241c2d513149f9240123ed95aa50e49d798ad76e0872",
+        "fastapi/applications.py": "3622507e1a9fb7790b2d71660dc06c860fa3c9b2015780d4be3c999558d224de"
+      }
+    },
+    "lizard-candidate-django-alter-field": {
+      "tip": "64edef37e7b419dd584307d84650a192fb47dc4c",
+      "paths": {
+        "django/db/backends/base/schema.py": "cf5e979646b7312c300c5a14326ac60affa29d07a2bdafc72d6d32561f46e565"
+      }
+    },
+    "sonar-candidate-django-alter-field": {
+      "tip": "64edef37e7b419dd584307d84650a192fb47dc4c",
+      "paths": {
+        "django/db/backends/base/schema.py": "b0c34ec0f0c7235baa325982ce4ad645e96ed87eeb3453c504d5e68b97239dfa"
+      }
+    },
+    "lizard-candidate-click-guess-type": {
+      "tip": "d2e4a42ff410d92e88293f3552422a4a284c749b",
+      "paths": {
+        "src/click/types.py": "a8e39adda893c4c389b66c7e23482c504896e274020bc9760561c967c0516691"
+      }
+    },
+    "sonar-candidate-click-guess-type": {
+      "tip": "d2e4a42ff410d92e88293f3552422a4a284c749b",
+      "paths": {
+        "src/click/types.py": "e018aa5d1e1eab81db9b3dd6688c938623e7b5103c1b80d77d155a572bfbfcef"
+      }
+    },
+    "lizard-candidate-click-param-spec": {
+      "tip": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "paths": {
+        "src/click/core.py": "58d007394f34d0ca34a9d94ef32ad70f99a69e0f568a50c2ae13c3f32112c468"
+      }
+    },
+    "sonar-candidate-click-param-spec": {
+      "tip": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "paths": {
+        "src/click/core.py": "10fb8dce53d08d324123fd6c8bf17f77ac64515c7935d7b64c9d1dc1e4d2329b"
+      }
+    },
+    "lizard-candidate-pydantic-dataclass-rewrite": {
+      "tip": "feeee8186f032fab36fa66002dca75f99f7c1922",
+      "paths": {
+        "pydantic/dataclasses.py": "2501d372e90d9772c2f4624c08d2c48d3d51166f42c75549194c8c9ee3297ca6"
+      }
+    },
+    "sonar-candidate-pydantic-dataclass-rewrite": {
+      "tip": "feeee8186f032fab36fa66002dca75f99f7c1922",
+      "paths": {
+        "pydantic/dataclasses.py": "ac05e210518a9df635ccc84be2d647cc347f95435dc8f2429dec90e9e7d72297"
+      }
+    }
+  },
+  "cases": [
+    {
+      "candidate": "requests-5924",
+      "repo": "lizard-candidate-requests-5924",
+      "path": "requests/sessions.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 360
+      },
+      "transition": "b1e2c412bc7bd36d1e4a460af60dffb38085974408e2988106fca9a1bcc19bf9",
+      "revision": "99b3b492418d0751ca960178d274f89805095e4c",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "b1e2c412bc7bd36d1e4a460af60dffb38085974408e2988106fca9a1bcc19bf9",
+        "bd3010f9dd40a8a1daf7dc89a2c23d5d31ad65e3f9ae5711575473c97d8c1aa0"
+      ]
+    },
+    {
+      "candidate": "requests-5924",
+      "repo": "lizard-candidate-requests-5924",
+      "path": "requests/utils.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 504
+      },
+      "transition": "d11cb4243252389115bfb5b0da9985de0a901f721468250dd675baa0107a6153",
+      "revision": "99b3b492418d0751ca960178d274f89805095e4c",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "d11cb4243252389115bfb5b0da9985de0a901f721468250dd675baa0107a6153",
+        "39c2f1ac72047626ad74797e4a2abee3a8c20536b8b9f84d8ca9c2324417ad24"
+      ]
+    },
+    {
+      "candidate": "requests-5924",
+      "repo": "sonar-candidate-requests-5924",
+      "path": "requests/sessions.py",
+      "expected": {
+        "complexity": -3,
+        "hotspot": 2472
+      },
+      "transition": "cd976d18f0fbe807f3e264560f7b5da71a8e670def807d62221bd11c3f7af6f1",
+      "revision": "99b3b492418d0751ca960178d274f89805095e4c",
+      "verify_clean_rise": true,
+      "coverage": "full window",
+      "source_records": [
+        "cd976d18f0fbe807f3e264560f7b5da71a8e670def807d62221bd11c3f7af6f1",
+        "a6043fab7fb6864e3f19f9d90e08cb2f4667c55eb4d14d2d4ba3f4ae8989750c"
+      ]
+    },
+    {
+      "candidate": "requests-5924",
+      "repo": "sonar-candidate-requests-5924",
+      "path": "requests/utils.py",
+      "expected": {
+        "complexity": 5,
+        "hotspot": 4536
+      },
+      "transition": "1604e882f2c8afa7102bcd8ecb9c26775cec4ee80e5d8666707e1c6364f9f97f",
+      "revision": "99b3b492418d0751ca960178d274f89805095e4c",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "1604e882f2c8afa7102bcd8ecb9c26775cec4ee80e5d8666707e1c6364f9f97f",
+        "af65298ab4559d7b81098c2590e8dace23e547f001364611ee2d01c924b98d6a"
+      ]
+    },
+    {
+      "candidate": "requests-5894",
+      "repo": "lizard-candidate-requests-5894",
+      "path": "requests/utils.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 54
+      },
+      "transition": "4a16d4022567a1e4e40c25b57ed2617af555c36eac65f34647d146f3a3b2b999",
+      "revision": "77d1e9aa3e000b40fdf93cfc355e1fe7cc52b6ac",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "4a16d4022567a1e4e40c25b57ed2617af555c36eac65f34647d146f3a3b2b999",
+        "c3c53e4ab19e8b52df4e5b4e24384a19add379d1a079f12b36f5b7e1ac3093d8"
+      ]
+    },
+    {
+      "candidate": "requests-5894",
+      "repo": "sonar-candidate-requests-5894",
+      "path": "requests/utils.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 492
+      },
+      "transition": "6b25c7f87b4ff99079f553b91e3ac5c7f66b6565ab5871855b7cbdcfe1e5fbaa",
+      "revision": "77d1e9aa3e000b40fdf93cfc355e1fe7cc52b6ac",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "6b25c7f87b4ff99079f553b91e3ac5c7f66b6565ab5871855b7cbdcfe1e5fbaa",
+        "15e91f6d1ef14a5066e43821f9b9c14c687e668c65e198d65356e023fd702e64"
+      ]
+    },
+    {
+      "candidate": "pytest-14856",
+      "repo": "lizard-candidate-pytest-14856",
+      "path": "src/_pytest/python.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 7875
+      },
+      "transition": "e1e5eba21a704da233e95a58a45c0728ce9163617a196612057819312714e012",
+      "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362",
+      "verify_clean_rise": false,
+      "coverage": "observed transition only",
+      "source_records": [
+        "e1e5eba21a704da233e95a58a45c0728ce9163617a196612057819312714e012",
+        "ea0e924598aed54b4f0d212311ab82b547c1c6c55d67d955b605a254c27c264f"
+      ]
+    },
+    {
+      "candidate": "pytest-14856",
+      "repo": "lizard-candidate-pytest-14856",
+      "path": "src/_pytest/fixtures.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 36
+      },
+      "transition": "9170f75af8bbc148da698a55e83918a528547e8ab73678d7a662b6a4d86039ee",
+      "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362",
+      "verify_clean_rise": false,
+      "coverage": "observed transition only",
+      "source_records": [
+        "9170f75af8bbc148da698a55e83918a528547e8ab73678d7a662b6a4d86039ee",
+        "6c75f2854040083faa17f5447ab035cb003d547be601a760a4e21dfba2b911f6"
+      ]
+    },
+    {
+      "candidate": "pytest-14856",
+      "repo": "sonar-candidate-pytest-14856",
+      "path": "src/_pytest/python.py",
+      "expected": {
+        "complexity": -56,
+        "hotspot": 82500
+      },
+      "transition": "14dc45e4f131b7e3306f43ef327f38168b33c90dfe3138b8bc40dd324e2d86d3",
+      "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362",
+      "verify_clean_rise": true,
+      "coverage": "observed transition only",
+      "source_records": [
+        "14dc45e4f131b7e3306f43ef327f38168b33c90dfe3138b8bc40dd324e2d86d3",
+        "3aca8d2221c50456316ce8a64c5bd4b0b957924f2fa2ee12fa19a6ea6711446e"
+      ]
+    },
+    {
+      "candidate": "pytest-14856",
+      "repo": "sonar-candidate-pytest-14856",
+      "path": "src/_pytest/fixtures.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 690
+      },
+      "transition": "26695533b23651db62282e55cc4739e0d38b9f9d776200f1d5a6454d69f4ee93",
+      "revision": "f1865ac07f713d7a2978bcac1e0061b10a787362",
+      "verify_clean_rise": true,
+      "coverage": "observed transition only",
+      "source_records": [
+        "26695533b23651db62282e55cc4739e0d38b9f9d776200f1d5a6454d69f4ee93",
+        "3908c504f9828e97bdc1049811d90259a07d145a4617d9899324b541230e49c7"
+      ]
+    },
+    {
+      "candidate": "pytest-14742",
+      "repo": "lizard-candidate-pytest-14742",
+      "path": "src/_pytest/python.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 525
+      },
+      "transition": "fd05ae81d76b1ac6c4e55b2409af7681b996d8e796a8afd523c80441c6d0be3b",
+      "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "fd05ae81d76b1ac6c4e55b2409af7681b996d8e796a8afd523c80441c6d0be3b",
+        "cebf39ad95a465bc1436b83c1194df2f348d1243c7873f3a3731385edae1dfc4"
+      ]
+    },
+    {
+      "candidate": "pytest-14742",
+      "repo": "lizard-candidate-pytest-14742",
+      "path": "src/_pytest/fixtures.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 72
+      },
+      "transition": "0159a0d91e34af2440b37c55e386345c9d55f9ed782c6d33ea5ae9b2f2aac132",
+      "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "0159a0d91e34af2440b37c55e386345c9d55f9ed782c6d33ea5ae9b2f2aac132",
+        "749543c385c3beff9cdde475b61e5025a3aac11b42aa4db75dd18f5401c01ce1"
+      ]
+    },
+    {
+      "candidate": "pytest-14742",
+      "repo": "sonar-candidate-pytest-14742",
+      "path": "src/_pytest/python.py",
+      "expected": {
+        "complexity": 3,
+        "hotspot": 6875
+      },
+      "transition": "ee202ea56fbcec2a1f06cdb51d1cfabb5bf0947ca1c9cbf8d9c8d695caa73cdf",
+      "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce",
+      "verify_clean_rise": true,
+      "coverage": "full window",
+      "source_records": [
+        "ee202ea56fbcec2a1f06cdb51d1cfabb5bf0947ca1c9cbf8d9c8d695caa73cdf",
+        "87e6622eb401d53be9bad60e91079de7f9078a0552dff8531a5a6865d2daf409"
+      ]
+    },
+    {
+      "candidate": "pytest-14742",
+      "repo": "sonar-candidate-pytest-14742",
+      "path": "src/_pytest/fixtures.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 1312
+      },
+      "transition": "143d462222658dfdbb1a7652a3fb075e55d2f5d8811031d08b6e8eb1c3cc056f",
+      "revision": "5c0dcffce5f33a58b891eff7f51a52ce3a3617ce",
+      "verify_clean_rise": true,
+      "coverage": "full window",
+      "source_records": [
+        "143d462222658dfdbb1a7652a3fb075e55d2f5d8811031d08b6e8eb1c3cc056f",
+        "d339a6d9a0f81e9c6f98abea373d68ff306273cdefd2519b82bc283fcca1f62a"
+      ]
+    },
+    {
+      "candidate": "fastapi-router-limits",
+      "repo": "lizard-candidate-fastapi-router-limits",
+      "path": "fastapi/routing.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 5976
+      },
+      "transition": "25aa9b7e2a1f3ae09c496b94301e0b514a2310970e4b86df0bbb7a9d3d64a2eb",
+      "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "25aa9b7e2a1f3ae09c496b94301e0b514a2310970e4b86df0bbb7a9d3d64a2eb",
+        "fc7109dfa9ca7bc50734acd937c0d519b4538885b4b71f7210d6c52033e1a68c"
+      ]
+    },
+    {
+      "candidate": "fastapi-router-limits",
+      "repo": "lizard-candidate-fastapi-router-limits",
+      "path": "fastapi/applications.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 872
+      },
+      "transition": "d936fe7080b5065316a4724629c30617c65fe75f6213f225a277f72ac6779d58",
+      "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "d936fe7080b5065316a4724629c30617c65fe75f6213f225a277f72ac6779d58",
+        "694958ccc531f42c3eefc4a12358f7b3a34c3a7465d302878a2a46f3e2c04c93"
+      ]
+    },
+    {
+      "candidate": "fastapi-router-limits",
+      "repo": "sonar-candidate-fastapi-router-limits",
+      "path": "fastapi/routing.py",
+      "expected": {
+        "complexity": 5,
+        "hotspot": 81506
+      },
+      "transition": "bc7a2cf6be134bdd17089a301c4eeb69365bb1412252f715046e60c30533f18d",
+      "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "verify_clean_rise": true,
+      "coverage": "full window",
+      "source_records": [
+        "bc7a2cf6be134bdd17089a301c4eeb69365bb1412252f715046e60c30533f18d",
+        "21fb39e8e99bfc695430241c2d513149f9240123ed95aa50e49d798ad76e0872"
+      ]
+    },
+    {
+      "candidate": "fastapi-router-limits",
+      "repo": "sonar-candidate-fastapi-router-limits",
+      "path": "fastapi/applications.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 6540
+      },
+      "transition": "ec3eabc58692ec2b47701b602c69968f5f04c2c6e93424238eecb87e172b78ce",
+      "revision": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "verify_clean_rise": true,
+      "coverage": "full window",
+      "source_records": [
+        "ec3eabc58692ec2b47701b602c69968f5f04c2c6e93424238eecb87e172b78ce",
+        "3622507e1a9fb7790b2d71660dc06c860fa3c9b2015780d4be3c999558d224de"
+      ]
+    },
+    {
+      "candidate": "django-alter-field",
+      "repo": "lizard-candidate-django-alter-field",
+      "path": "django/db/backends/base/schema.py",
+      "expected": {
+        "complexity": 4,
+        "hotspot": 980
+      },
+      "transition": "7b8fe06088418c697793635cfec95d6d5c601fc51e0b85009ca03bf03e1fc9b3",
+      "revision": "64edef37e7b419dd584307d84650a192fb47dc4c",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "7b8fe06088418c697793635cfec95d6d5c601fc51e0b85009ca03bf03e1fc9b3",
+        "cf5e979646b7312c300c5a14326ac60affa29d07a2bdafc72d6d32561f46e565"
+      ]
+    },
+    {
+      "candidate": "django-alter-field",
+      "repo": "sonar-candidate-django-alter-field",
+      "path": "django/db/backends/base/schema.py",
+      "expected": {
+        "complexity": 3,
+        "hotspot": 4650
+      },
+      "transition": "ff3eb4272d2bedcc8942c5b634b49bb2278b5e59b95288cf0d64f18352ffcf2a",
+      "revision": "64edef37e7b419dd584307d84650a192fb47dc4c",
+      "verify_clean_rise": true,
+      "coverage": "full window",
+      "source_records": [
+        "ff3eb4272d2bedcc8942c5b634b49bb2278b5e59b95288cf0d64f18352ffcf2a",
+        "b0c34ec0f0c7235baa325982ce4ad645e96ed87eeb3453c504d5e68b97239dfa"
+      ]
+    },
+    {
+      "candidate": "click-guess-type",
+      "repo": "lizard-candidate-click-guess-type",
+      "path": "src/click/types.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 1751
+      },
+      "transition": "526fe1140b68af45872fc10969948a0c9de3335773972781f6535a1ab4690488",
+      "revision": "d2e4a42ff410d92e88293f3552422a4a284c749b",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "526fe1140b68af45872fc10969948a0c9de3335773972781f6535a1ab4690488",
+        "a8e39adda893c4c389b66c7e23482c504896e274020bc9760561c967c0516691"
+      ]
+    },
+    {
+      "candidate": "click-guess-type",
+      "repo": "sonar-candidate-click-guess-type",
+      "path": "src/click/types.py",
+      "expected": {
+        "complexity": 4,
+        "hotspot": 16995
+      },
+      "transition": "dcc66fff49f969831144839addc9ccb91e29bf99cdd60d370df876f22a525a02",
+      "revision": "d2e4a42ff410d92e88293f3552422a4a284c749b",
+      "verify_clean_rise": true,
+      "coverage": "full window",
+      "source_records": [
+        "dcc66fff49f969831144839addc9ccb91e29bf99cdd60d370df876f22a525a02",
+        "e018aa5d1e1eab81db9b3dd6688c938623e7b5103c1b80d77d155a572bfbfcef"
+      ]
+    },
+    {
+      "candidate": "click-param-spec",
+      "repo": "lizard-candidate-click-param-spec",
+      "path": "src/click/core.py",
+      "expected": {
+        "complexity": 0,
+        "hotspot": 4788
+      },
+      "transition": "6c6d890942a8b8e02ef928c2e81599984b62ccc5e27be1e95de727f1897d3b57",
+      "revision": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "verify_clean_rise": false,
+      "coverage": "full window",
+      "source_records": [
+        "6c6d890942a8b8e02ef928c2e81599984b62ccc5e27be1e95de727f1897d3b57",
+        "58d007394f34d0ca34a9d94ef32ad70f99a69e0f568a50c2ae13c3f32112c468"
+      ]
+    },
+    {
+      "candidate": "click-param-spec",
+      "repo": "sonar-candidate-click-param-spec",
+      "path": "src/click/core.py",
+      "expected": {
+        "complexity": 7,
+        "hotspot": 80990
+      },
+      "transition": "6811d8ba8382a431c76891bce4b3df3c7946983abe0dbc2e2e705eed90b9d6f8",
+      "revision": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "verify_clean_rise": true,
+      "coverage": "full window",
+      "source_records": [
+        "6811d8ba8382a431c76891bce4b3df3c7946983abe0dbc2e2e705eed90b9d6f8",
+        "10fb8dce53d08d324123fd6c8bf17f77ac64515c7935d7b64c9d1dc1e4d2329b"
+      ]
+    },
+    {
+      "candidate": "pydantic-dataclass-rewrite",
+      "repo": "lizard-candidate-pydantic-dataclass-rewrite",
+      "path": "pydantic/dataclasses.py",
+      "expected": {
+        "complexity": -6,
+        "hotspot": 2340
+      },
+      "transition": "c1a6262671b2d93156cd8843cf3326218fb36e0842b690b2d93e4440999ce3b5",
+      "revision": "feeee8186f032fab36fa66002dca75f99f7c1922",
+      "verify_clean_rise": false,
+      "coverage": "observed transition only",
+      "source_records": [
+        "c1a6262671b2d93156cd8843cf3326218fb36e0842b690b2d93e4440999ce3b5",
+        "2501d372e90d9772c2f4624c08d2c48d3d51166f42c75549194c8c9ee3297ca6"
+      ]
+    },
+    {
+      "candidate": "pydantic-dataclass-rewrite",
+      "repo": "sonar-candidate-pydantic-dataclass-rewrite",
+      "path": "pydantic/dataclasses.py",
+      "expected": {
+        "complexity": 5,
+        "hotspot": 17160
+      },
+      "transition": "7c942727e7b59ba091a8cae2fc3a59200174b1ae118c6b6bc7de12fbed4e41f7",
+      "revision": "feeee8186f032fab36fa66002dca75f99f7c1922",
+      "verify_clean_rise": true,
+      "coverage": "observed transition only",
+      "source_records": [
+        "7c942727e7b59ba091a8cae2fc3a59200174b1ae118c6b6bc7de12fbed4e41f7",
+        "ac05e210518a9df635ccc84be2d647cc347f95435dc8f2429dec90e9e7d72297"
+      ]
+    }
+  ]
+}
