@@ -20,6 +20,12 @@ uv run --locked sluice --help
 
 If your agent loads skills from a project directory, copy both [`sluice`](skills/sluice/) and [`sluice-evidence`](skills/sluice-evidence/) there. Keep the two directories together. Install the runtime separately so the scoring command and MCP server are available to your agent.
 
+| Agent | Project skills folder | Setup guide |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | [Codex CLI and desktop](docs/agents/codex.md) |
+| Claude Code | `.claude/skills/` | [Claude Code](docs/agents/claude-code.md) |
+| GitHub Copilot | `.github/skills/` | [Copilot in VS Code and the CLI](docs/agents/copilot.md) |
+
 ### Build an evidence index
 
 1. Copy `repos.example.yaml` to `repos.yaml`. Set the local Git paths, refs, language suffixes, and capture directories. Set an immutable first-parent `start` SHA to bound large repositories. A shallow clone needs an explicit start and its first parent. Use `include` for source files or directory prefixes ending in `/`, and `exclude` for glob patterns. Keep one repository ID per history and policy configuration.
