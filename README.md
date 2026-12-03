@@ -1,6 +1,4 @@
-# Sluice
-
-![Sluice logo](docs/sluice-header.svg)
+![Sluice](docs/sluice-header.svg)
 
 When you ask an agent to refactor a file, you may already have a history of changes that made it harder to maintain. The useful part is knowing which changes affected that file, what the measurements showed, and which diffs are worth reading before you make another change.
 
