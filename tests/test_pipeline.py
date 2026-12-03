@@ -7,10 +7,10 @@ import unittest
 from pathlib import Path
 
 
-def cli(*args):
+def cli(*args, text=True):
     return subprocess.run(
         [sys.executable, "-m", "sluice", *map(str, args)],
-        capture_output=True, text=True, timeout=15,
+        capture_output=True, text=text, timeout=15,
     )
 
 
@@ -70,6 +70,57 @@ class PilotFixture(unittest.TestCase):
 
 
 class PipelineTest(PilotFixture):
+    def test_unchanged_cli_collect_export_verify_is_byte_identical(self):
+        self.history()
+        first = self.collect()
+        self.assertGreater(first["inserted"], 0)
+        export = cli("export", "--db", self.db, text=False)
+        self.assertEqual(export.returncode, 0, export.stderr)
+        first_export = self.root / "first.jsonl"
+        first_export.write_bytes(export.stdout)
+        initial = cli("verify", "--export", first_export)
+        self.assertEqual(initial.returncode, 0, initial.stderr)
+        manifest = json.loads(initial.stdout)
+        self.assertEqual(manifest["records"], first["inserted"])
+
+        replay = self.collect()
+        self.assertEqual((replay["inserted"], replay["new_git_commits"]), (0, 0))
+        repeated = cli("export", "--db", self.db, text=False)
+        self.assertEqual(repeated.returncode, 0, repeated.stderr)
+        self.assertEqual(repeated.stdout, export.stdout)
+        second_export = self.root / "second.jsonl"
+        second_export.write_bytes(repeated.stdout)
+        checked = cli("verify", "--export", second_export, "--sha256", manifest["sha256"])
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+        self.assertEqual(json.loads(checked.stdout), manifest)
+
+    def test_non_fast_forward_ref_is_rejected_without_changing_records(self):
+        base = self.commit(False, "flag = 0\n")
+        self.commit(True, "flag = 1\n")
+        self.collect()
+        before = self.export()
+        self.git("switch", "-q", "-c", "diverged", base)
+        self.commit(False, "flag = 2\n")
+        self.config.write_text(self.config.read_text().replace("ref: main", "ref: diverged"))
+        self.assert_rejected_collection_preserves_records(before)
+
+    def test_incompatible_followup_policy_is_rejected_without_changing_records(self):
+        self.history()
+        self.collect()
+        before = self.export()
+        self.config.write_text(self.config.read_text() + "    followup: 2\n")
+        self.assert_rejected_collection_preserves_records(before)
+
+    def assert_rejected_collection_preserves_records(self, before):
+        rejected = cli("collect", "--config", self.config, "--db", self.db)
+        self.assertEqual(rejected.returncode, 1, rejected.stderr)
+        report = json.loads(rejected.stdout)
+        self.assertEqual((report["inserted"], report["new_git_commits"]), (0, 0))
+        [failure] = report["failures"]
+        self.assertEqual(failure["repo"], "demo")
+        self.assertIn("Changed repository identity, policy or first-parent history", failure["error"])
+        self.assertEqual(self.export(), before)
+
     def test_first_pass_has_traceable_pair_hotspot_and_coverage_gap(self):
         regression, repair, followup = self.history()
         gap = self.commit(False, "def checkout():\n    return 5\n", snapshot=False)

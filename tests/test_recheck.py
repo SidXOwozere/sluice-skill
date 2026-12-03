@@ -75,13 +75,38 @@ class RecheckTest(unittest.TestCase):
             result.extend([f"--sonar-{label}", str(path)])
         return result
 
-    def gate(self, *args, env=None):
+    def gate(self, *args, env=None, operator_cli=False):
+        command = ["sluice", "recheck"] if operator_cli else ["sluice.recheck"]
         result = subprocess.run(
-            [sys.executable, "-m", "sluice.recheck", "--repo", str(self.repo), *args],
+            [sys.executable, "-m", *command, "--repo", str(self.repo), *args],
             env=self.env if env is None else env, capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.stderr, "")
         return result.returncode, json.loads(result.stdout)
+
+    def test_operator_recheck_blocks_and_releases_with_an_approved_commit_trailer(self):
+        self.stage(RISK)
+        self.git("commit", "-qm", "Increase formatter complexity")
+        initial = self.git("rev-parse", "HEAD")
+        code, blocked = self.gate("--commit", initial, *self.scans(initial), operator_cli=True)
+        self.assertEqual((code, blocked["score"], blocked["release"]), (1, "negative", False))
+        self.assertGreater(blocked["files"][0]["complexity_delta"], 3)
+        self.assertIn("Sluice-Override trailer", blocked["error"])
+
+        approval = self.root / "release-approval.json"
+        approval.write_text(json.dumps({
+            "owner": "Fixture owner", "reason": "Compatibility window", "expiry": "2099-01-01T00:00:00Z",
+            "approval_reference": "release/approval", "base": self.base,
+            "candidate": blocked["candidate"], "triggers": blocked["triggers"],
+        }), encoding="utf-8")
+        self.git("commit", "--amend", "-qm", "Increase formatter complexity", "-m", "Sluice-Override: release/approval")
+        approved_commit = self.git("rev-parse", "HEAD")
+        code, allowed = self.gate("--commit", approved_commit, *self.scans(approved_commit),
+                                  "--approval", str(approval), operator_cli=True)
+        self.assertEqual((code, allowed["score"], allowed["action"], allowed["release"]),
+                         (0, "negative", "override", True))
+        self.assertEqual(allowed["candidate"], blocked["candidate"])
+        self.assertEqual(allowed["triggers"], blocked["triggers"])
 
     def test_negative_staged_change_uses_index_and_matches_skill_thresholds(self):
         self.stage(RISK)

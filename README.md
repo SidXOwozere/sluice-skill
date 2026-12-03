@@ -1,20 +1,26 @@
 # Sluice
 
-Sluice turns frozen scanner exports and local Git history into reproducible evidence that coding agents can use before editing. The collector runs locally with Git and SQLite. A separate command captures SonarQube results. The MCP server reads a published index over stdio.
+![Sluice logo](docs/sluice-header.svg)
 
-## Install and verify
+When you ask an agent to refactor a file, you may already have a history of changes that made it harder to maintain. The useful part is knowing which changes affected that file, what the measurements showed, and which diffs are worth reading before you make another change.
 
-Use Python 3.11 or newer and Git on macOS or Linux.
+Sluice turns pinned Git history and frozen scanner exports into evidence an agent can look up while planning or reviewing a patch. The collector stores records in SQLite, and the MCP server serves a published index over stdio. Use the evidence to review the change and the re-check command to enforce the rules your project adopts.
+
+## Get started
+
+### Install the runtime and skills
+
+Python 3.11+ and Git on macOS or Linux. Windows is supported only via WSL 2 (Debian or Ubuntu). Native Windows is untested.
 
 ```sh
-uv sync --locked
-uv run python -m unittest discover -s tests -v
-uv run sluice --help
+uv sync --locked --extra sweep
+uv run --locked --extra sweep python -m unittest discover -s tests -v
+uv run --locked sluice --help
 ```
 
-The suite creates disposable Git repositories and frozen scanner observations, and runs an actual MCP SDK client against the stdio server. It exercises the SonarQube response contract with fixtures.
+If your agent loads skills from a project directory, copy both [`sluice`](skills/sluice/) and [`sluice-evidence`](skills/sluice-evidence/) there. Keep the two directories together. Install the runtime separately so the scoring command and MCP server are available to your agent.
 
-## Collect evidence
+### Build an evidence index
 
 1. Copy `repos.example.yaml` to `repos.yaml`. Set the local Git paths, refs, language suffixes, and capture directories. Set an immutable first-parent `start` SHA to bound large repositories. A shallow clone needs an explicit start and its first parent. Use `include` for source files or directory prefixes ending in `/`, and `exclude` for glob patterns. Keep one repository ID per history and policy configuration.
 2. Create the capture directories. An empty directory is sufficient to collect Git-only hotspots.
@@ -28,9 +34,9 @@ uv run sluice verify --export .local/records.jsonl
 uv run sluice index --db .local/evidence.sqlite --index .local/index.json
 ```
 
-Retain the reported export SHA-256 separately from the database. Supply it to `verify --sha256` to detect the deletion, addition, or modification of archived records. The export format is versioned compact JSON with sorted keys and ASCII escapes, ordered by record ID. SQLite stores the authoritative records. Immutable record triggers and appends through the collector protect the normal write path. The separate manifest is the integrity reference if someone can modify the database file directly.
+Retain the reported export SHA-256 separately from the database. Supply it to `verify --sha256` to check the export against that reference. SQLite triggers protect records on the normal write path. An independently stored manifest is needed to detect tampering by someone with direct control of the database file.
 
-The collector reports recent missing snapshots and caches Git observations per repository and revision. New captures fill coverage gaps without changing earlier locked records. The collector rejects overwritten captures, incompatible policy changes, and non-fast-forward history within an existing repository ID. Use a new ID for a replacement history or policy and choose which repository IDs the MCP process may read. An unchanged run inserts zero records and performs no per-commit Git analysis. An unchanged index publish preserves the existing index file. The collector reads capture files to confirm their contents even on unchanged runs.
+The unchanged replay guarantee applies to the same local repository identity, policy, Git history, and capture files. The collector reports zero new records and zero new Git observations on that replay. It still checks capture contents against their saved digests. Use a new repository ID when replacing the history or policy for an existing one.
 
 ### Capture a completed SonarQube scan
 
@@ -43,13 +49,21 @@ uv run sluice capture-sonar \
   --directory .local/captures/example
 ```
 
-Add `--branch` when the server provides branch analysis and CI scans a named branch. The adapter expects the v1 project analyses, file complexity, and issue search response formats with `issueStatuses`. Confirm these against the target server during onboarding. It uses HTTPS by default, rejects redirects, checks the revision and analysis before and after capture, and requires two matching reads of the normalized file evidence. It rejects incomplete pagination, including issue result sets that reach the 10,000-result cap. Serialize captures with the project's scan stream if the project advances too quickly during extraction. Existing installed scanners or CI jobs own scan execution and historical rescans. For a local trial, `--allow-loopback-http` permits the numeric loopback addresses `127.0.0.1` and `::1` with proxies disabled. [SonarQube Web API](https://docs.sonarsource.com/sonarqube-server/extension-guide/web-api) · [SonarQube project history](https://docs.sonarsource.com/sonarqube-server/project-administration/maintaining-project/managing-project-history)
+Add `--branch` when the server provides branch analysis and CI scans a named branch. The adapter expects the v1 project analyses, file complexity, and issue search response formats with `issueStatuses`. Compatibility with the target SonarQube version and profile is a deployment check. Existing scanners or CI jobs own scan execution. Serialize captures with the project's scan stream so the analysis stays current during extraction. HTTPS is the default. For a local trial, opt in to HTTP on a numeric loopback address with `--allow-loopback-http`. [SonarQube Web API](https://docs.sonarsource.com/sonarqube-server/extension-guide/web-api) · [SonarQube project history](https://docs.sonarsource.com/sonarqube-server/project-administration/maintaining-project/managing-project-history)
 
-An alternative scanner can write a frozen UTF-8 JSON object per revision named `<full-commit-sha>.json`. Schema 1 requires `schema`, `revision`, `analysis`, `scanner`, `profile`, `complete: true`, and `files`. Each file key is a repository-relative path. Each file value contains integer `complexity`, a map `issues` from rule ID to active count, and a list `excluded_issues` of manually accepted, suppressed, or otherwise incomparable rules. The producer is responsible for complete coverage and commit binding. Labels are short stable identifiers. Do not put credentials, raw source, or free-form scanner messages into the envelope.
+The collector also accepts existing observations in its frozen fixture format. Supply a UTF-8 JSON object per revision named `<full-commit-sha>.json`. Schema 1 requires `schema`, `revision`, `analysis`, `scanner`, `profile`, `complete: true`, and `files`. Each file key is a repository-relative path. Each file value contains integer `complexity`, a map `issues` from rule ID to active count, and a list `excluded_issues` of manually accepted, suppressed, or otherwise incomparable rules. The producer is responsible for coverage and commit binding. Keep the envelope limited to IDs and numeric observations.
 
-## Use from an agent
+## Ask your agent about a change
 
-Configure the MCP host to launch the installed `sluice` executable with these arguments. Use an absolute path for the index.
+Give your agent the files you expect to touch and the behavior you want to preserve. For example:
+
+> Use `sluice-evidence` to check the history of the files I want to refactor. Attach the bundle, read the cited diffs, and explain which past changes should inform this patch.
+
+When you have a draft patch, ask the agent to use `sluice` to record its measured deltas and a verdict. The evidence bundle describes earlier changes. The verdict scores the current patch using its own measurements.
+
+### Connect the evidence server
+
+Configure your MCP host to launch the installed `sluice` executable with these arguments. Use an absolute path for the index.
 
 ```text
 serve --index /absolute/path/to/.local/index.json --repo example
@@ -59,7 +73,7 @@ The local repo is bound at launch. Each optional `--allow-repo <id>` adds an exp
 
 - After identifying the task and likely files, call `retrieve_similar_follies` with `files` and `intent` before editing. The reply includes evidence IDs, the observed revisions, a short factual note, `metric_deltas`, and a file-scoped bundle ID. `metric_deltas.complexity` and `metric_deltas.hotspot` are signed differences from comparable observations. A null value indicates unavailable evidence. Sonar increases can appear with zero findings. If the project opts into observed repairs, send `include_observed_repairs: true` to also retrieve durable finding-count decreases whose introduction is outside the evidence window. These entries include before, after, and follow-up counts. Read the cited changes to see the repair. Share the same returned bundle with candidate reviewers.
 - Call `local_hotspots` when the file scope changes. It reports the last observed churn × complexity signal for those files. Git estimates and scanner measures have different methods. Keep that distinction when comparing files.
-- The default maximum is five examples. Callers can request up to eight. Match quality, deduplication, and the context budget can reduce the count. The planning tool packs relevant examples first and keeps the attachment flag for every requested file. The two tool results cap their combined canonical JSON at 2,450 ASCII bytes, counting both the text summary and structured data. This is a conservative bound for byte-level BPE tokenizers and leaves room for client framing under the proposed 2,500-token budget. Hosts that add substantial context should count their complete prompt.
+- The default maximum is five examples. Callers can request up to eight. Match quality, deduplication, and the response budget can reduce the count. The internal canonical JSON budgets are 1,900 ASCII bytes for retrieval and 550 for local hotspots, counting each tool's text and structured results. Host framing and full prompt size are outside those budgets.
 
 ## Evidence policy
 
@@ -67,29 +81,29 @@ Sluice uses first-parent history and up to 20 available commits in the pinned wi
 
 The index ranks exact file matches first and then matches sparse vectors for issue terms and task topics. Task topics use paths and a bounded set of declaration names locked from cited diffs. A combined match ranks above a match on either channel alone. Stable record IDs break ties. Result rows report their match type.
 
-Candidate quality stays advisory. The metric and the retrieval rank are evidence pointers for the agent and reviewer. Retrieval quality depends on useful examples in the authorized corpus.
+These policies operate on the available first-parent history and comparable snapshots. The [pipeline fixtures](tests/test_pipeline.py) cover incomplete coverage, moves, suppressions, comparability, and sustained reductions. The [retrieval tests](tests/test_mcp.py) exercise ranking on bounded examples. A metric change or a high match is a prompt to inspect the cited diff. General retrieval quality and reviewer impact remain evaluation questions.
 
 ## Use with Neuromancer
 
 Use the [Sluice evidence companion](skills/sluice-evidence/SKILL.md) alongside Neuromancer planning, implementation and review. Bind the MCP process to the project and explicitly allowlist the reference repositories it may read. When the MCP returns `requires_bundle: true`, attach its bundle ID and covered file scope to the Neuromancer work item before proposing structural changes. Reviewers inspect the cited diff and use that same bundle to evaluate the candidate against the current contract and project checks. The flag covers all requested files even when the tool trims detailed rows.
 
-## Enforce the structural change gate
+## Check a candidate patch
 
-The [`sluice` skill](skills/sluice/SKILL.md) is advisory inside the agent. Require `sluice-recheck` as a protected CI check with bypass disabled for the protected branch. Run the command from a trusted Sluice installation, with trusted scanner and approval artifacts, against the exact merge candidate whose first parent is the target base. A local `commit-msg` hook can run the same check for feedback before committing.
+The [`sluice` skill](skills/sluice/SKILL.md) guides the agent's review. If your project uses the verdict to block merges, require `sluice-recheck` as a protected CI check with bypass disabled. Run it from a trusted installation with trusted scanner and approval artifacts. Check the exact merge candidate whose first parent is the target base. Run the same command in a local `commit-msg` hook if you want feedback before committing.
 
 ```sh
 # Local commit-msg hook. Capture revision = git write-tree from the active index.
-uv run --locked --extra sweep python -m sluice.recheck --repo . --message-file "$1" \
+uv run --locked --extra sweep sluice recheck --repo . --message-file "$1" \
   --sonar-base "$BASE_CAPTURE" --sonar-candidate "$STAGED_CAPTURE"
 
 # Required CI check. Use the exact checked commit for the candidate capture.
-uv run --locked --extra sweep python -m sluice.recheck --repo "$CANDIDATE_CHECKOUT" \
+uv run --locked --extra sweep sluice recheck --repo "$CANDIDATE_CHECKOUT" \
   --commit "$CANDIDATE_COMMIT" --sonar-base "$BASE_CAPTURE" --sonar-candidate "$COMMIT_CAPTURE"
 ```
 
 The re-check reads Git blobs from the index or commit and uses the same threshold function as the skill. It measures Python, JavaScript and TypeScript with Lizard maximum function complexity, that complexity times churn over up to 20 first-parent commits, and extra occurrences of normalized four-line blocks. It recognizes extraction through moved code and a new direct call. Use full Git history or provide the complete churn window and its parent. A hotspot rise requires complete Sonar captures with matching profiles for the exact base and candidate, even if both have zero findings. The local candidate capture must carry the staged tree ID as its revision. CI compares a commit and its first parent.
 
-A negative score exits nonzero unless the final commit-message trailer block includes exactly one `Sluice-Override: <approval_reference>` and `--approval` supplies the corresponding trusted owner record. That JSON record contains `owner`, `reason`, `approval_reference`, timezone-qualified `expiry`, `base` (the base commit), `candidate` (the candidate tree ID), and `triggers` (the exact file and rule entries from the failed check). Keep the approval source and CI check definition outside candidate control. The command prints its own JSON verdict for CI.
+A negative score exits nonzero unless the final commit-message trailer block includes exactly one `Sluice-Override: <approval_reference>` and `--approval` supplies the corresponding trusted owner record. That JSON record contains `owner`, `reason`, `approval_reference`, timezone-qualified `expiry`, `base` (the base commit), `candidate` (the candidate tree ID), and `triggers` (the exact file and rule entries from the failed check). Keep the approval source and CI check definition outside candidate control. The fixture tests verify the command's JSON verdict and exit status. Hosted enforcement depends on the repository's protection settings and trusted inputs.
 
 ## Run an offline history sweep
 
@@ -107,8 +121,19 @@ The analyzer reads committed blobs and caches measurements by blob identity and 
 
 The [paired replay guide](evals/README.md) covers GPT, Codex, and optional local Ollama review. The Sluice runtime is independent of the reviewer.
 
-## Live pilot acceptance
+## What the tests cover
 
-Start with 10–20 authorized repositories across the three target languages. Record the corpus and configuration digests, scan coverage, and linkage yield. Review held-out tasks for transferable matches and score precision@5 against an independently labelled set, using 0.70 as the proposed threshold. Report abstentions separately. Run paired agent tasks with and without evidence, freeze the corpus before each task cutoff, and use blinded debt review and functional correctness as outcomes. Track hotspot-risk changes as a secondary measure. Include examples that pass tests while preserving structural debt.
+| If you want to check… | What the fixtures verify |
+| --- | --- |
+| Whether collection is repeatable | Collect, export, and verify produce byte-identical exports and zero new records on an unchanged replay. Non-fast-forward refs and incompatible policies leave existing records intact. [Collector CLI tests](tests/test_pipeline.py) |
+| Whether saved evidence can change silently | Normal SQLite writes reject record mutation. Export verification detects a changed export against its saved digest. [Ledger tests](tests/test_pipeline.py) |
+| Whether captures stay tied to a revision | Simulated Sonar responses cover revision binding, incomplete or changing responses, and refusal to overwrite a saved capture. [Sonar adapter tests](tests/test_sonar.py) |
+| What an agent gets back from MCP | A real stdio call returns the expected locked `metric_deltas` and a well-formed `bundle_id`. The fixtures also cover scoping, unchanged index publishing, and response limits. [Locked fixture replay](tests/test_pilot_replay.py), [MCP tests](tests/test_mcp.py) |
+| Whether an override is required | `sluice recheck` blocks a threshold-breaching change and accepts the same Git tree with a valid trailer and trusted approval. Other fixtures cover the staged index, Sonar requirements, and extraction. [Re-check integration tests](tests/test_recheck.py) |
+| What the Lizard sweep reads | Lizard measures committed blobs and leaves matching captures alone on replay. [Lizard tests](tests/test_lizard_scan.py) |
 
-Record first-pass wall time, scanner queue time, compute, storage, and per-repo setup effort. Measure an unchanged run and a single-repo update before estimating fleet cost. The live SonarQube version, repositories, language profiles, and scan capacity are needed to run this evaluation. The fixture suite establishes behavior under controlled inputs. Live retrieval quality and 200-repository throughput need measured results.
+Development used a frozen 20-repository pilot. This release includes selected locked fixtures and an exploratory reviewer harness. The automated checks establish behavior on those fixtures. Reviewer decision impact, live retrieval precision, and fleet throughput require separate evaluation.
+
+## Out of scope
+
+Additional scanners, large-scale historical mining, visual dashboards, and native Windows support are out of scope for this release.

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="68" viewBox="0 0 208 68">
+  <title>Sluice</title>
+  <desc>A blue and pink sluice gate beside the pink Sluice wordmark.</desc>
+  <rect width="208" height="68" rx="14" fill="#191b24"/>
+  <g transform="translate(12 11) scale(1.5)">
+    <rect x="5" y="7" width="20" height="18" rx="3" fill="none" stroke="#62c9ff" stroke-width="2"/>
+    <path fill="#ff75da" d="M11 2h8v2h-3v9h-2V4h-3z"/>
+    <rect x="7" y="13" width="16" height="7" rx="1" fill="none" stroke="#ff75da" stroke-width="2"/>
+    <path d="M7 16.5h16" stroke="#ff75da"/>
+  </g>
+  <text x="68" y="46" fill="#ff75da" font-family="system-ui, -apple-system, sans-serif"
+        font-size="36" font-weight="750" letter-spacing="-1.1">Sluice</text>
+</svg>

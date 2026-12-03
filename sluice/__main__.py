@@ -7,6 +7,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
+from . import recheck
 from .collector import collect
 from .store import canonical, database, verify_export
 
@@ -38,8 +39,11 @@ def main():
     sonar_args.add_argument("--revision", required=True)
     sonar_args.add_argument("--config-sha256", required=True)
     sonar_args.add_argument("--directory", type=Path, required=True)
+    recheck.add_arguments(commands.add_parser("recheck", help="Remeasure a staged tree or immutable CI commit"))
     args = parser.parse_args()
     try:
+        if args.command == "recheck":
+            return recheck.run(args)
         if args.command == "collect":
             result = collect(args.config, args.db)
             print(canonical(result))

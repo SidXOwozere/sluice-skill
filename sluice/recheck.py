@@ -204,8 +204,7 @@ def check(args):
     return result
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_arguments(parser):
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument("--commit", help="Check this immutable commit and its first parent in CI")
@@ -213,13 +212,21 @@ def main():
     parser.add_argument("--sonar-base", type=Path, help="Trusted Sonar capture for the base commit")
     parser.add_argument("--sonar-candidate", type=Path, help="Trusted Sonar capture for the candidate tree or commit")
     parser.add_argument("--approval", type=Path, help="Trusted owner approval supplied outside the candidate")
-    args = parser.parse_args()
+
+
+def run(args):
     try:
         result = check(args)
     except (OSError, ValueError, ImportError, subprocess.TimeoutExpired) as error:
         result = {"release": False, "error": str(error)}
     print(canonical(result))
     return 0 if result["release"] else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_arguments(parser)
+    return run(parser.parse_args())
 
 
 if __name__ == "__main__":

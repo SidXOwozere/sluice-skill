@@ -7,6 +7,7 @@ name = "sluice-evidence"
 version = "0.1.0"
 description = "Deterministic code quality evidence for coding agents"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = ["mcp==1.30.0", "PyYAML==6.0.4"]
 
