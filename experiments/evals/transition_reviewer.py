@@ -18,7 +18,7 @@ from . import reviewer_gate as gate
 from .reviewer import PROMPT, SCHEMA
 from .transition_cases import REPLAYS
 
-FIXTURE = Path(__file__).resolve().parents[1] / "tests/fixtures/candidate-metric-deltas.json"
+FIXTURE = Path(__file__).resolve().parents[2] / "tests/fixtures/candidate-metric-deltas.json"
 
 
 def replay_diff(path, before, after):

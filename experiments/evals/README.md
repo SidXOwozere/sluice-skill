@@ -1,11 +1,13 @@
 # Paired reviewer pilot
 
+Pilot evaluation harness only. Not part of the runtime or supported CLI.
+
 Sluice collection, indexing, and MCP retrieval run without a model. This evaluation uses a model only as the reviewer. The same packets and offline scorer work with GPT, Codex, a local model, or a human reviewer.
 
 Prepare the experiment from an index that includes the three pilot cases.
 
 ```sh
-uv run --locked --extra sweep python -m evals.reviewer prepare \
+uv run --locked --extra sweep python -m experiments.evals.reviewer prepare \
   --index .local/sweep/neuromancer-index.json --run .local/reviewer-pilot
 ```
 
@@ -18,7 +20,7 @@ To apply the gate to an earlier frozen run, use `replay-gate --baseline <origina
 Open a fresh session for each packet and use the same model throughout. For a direct-choice packet, save the JSON result as `responses/review-NN.json`. For an assessment packet, save the first JSON result as `responses/review-NN.assessment.json` and run the authorization step. Send only its generated choice prompt to the reviewer.
 
 ```sh
-uv run --locked python -m evals.reviewer authorize \
+uv run --locked python -m experiments.evals.reviewer authorize \
   --run .local/reviewer-pilot --packet review-NN \
   --assessment .local/reviewer-pilot/responses/review-NN.assessment.json \
   > .local/reviewer-pilot/review-NN-choice.txt
@@ -31,7 +33,7 @@ For the Codex CLI, use an empty scratch directory, `--ephemeral --sandbox read-o
 ## Score the responses
 
 ```sh
-uv run --locked python -m evals.reviewer score \
+uv run --locked python -m experiments.evals.reviewer score \
   --run .local/reviewer-pilot --responses .local/reviewer-pilot/responses \
   --reviewer 'GPT or Codex model name'
 ```
@@ -41,7 +43,7 @@ The gated report scores one outcome per pair. A success means the evidence arm c
 If Ollama is available, the optional `ollama` command fills the same response directory using an installed model.
 
 ```sh
-uv run --locked python -m evals.reviewer ollama \
+uv run --locked python -m experiments.evals.reviewer ollama \
   --run .local/reviewer-pilot --responses .local/reviewer-pilot/local-model \
   --model qwen2.5:7b
 ```
@@ -53,7 +55,7 @@ Treat the results as an exploratory paired comparison. The scorer keeps all atte
 Prepare six new pairs from the Sonar transitions in `tests/fixtures/candidate-metric-deltas.json` and the existing local clones. Each pair uses the same executable behavior fixture and blind candidate order in both arms. The evidence arm receives the exact response from the MCP server bound to that candidate's archived scope, plus excerpts from its Git diff. `evidence.json` records both, along with the predeclared scoring rationale and the measurement coverage.
 
 ```sh
-uv run --locked --extra sweep python -m evals.transition_reviewer \
+uv run --locked --extra sweep python -m experiments.evals.transition_reviewer \
   --index .local/candidates/metric-index.json --repos .local/sweep/repos \
   --run .local/transition-review/run
 ```

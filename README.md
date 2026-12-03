@@ -133,10 +133,6 @@ uv run --locked sluice collect --config repos.yaml --db .local/evidence.sqlite
 
 The analyzer reads committed blobs and caches measurements by blob identity and language within each run. It writes frozen snapshots of functions above cyclomatic complexity 15, 60 non-comment lines, or six parameters. Its file complexity is the maximum measured function complexity. SonarQube uses its own analyzer and quality profile. Keep their counts and scores scoped to the corresponding profile. [Lizard analyzer](https://github.com/terryyin/lizard)
 
-## Reviewer evaluation
-
-The [paired replay guide](evals/README.md) covers GPT, Codex, and optional local Ollama review. The Sluice runtime is independent of the reviewer.
-
 ## What the tests cover
 
 | If you want to check… | What the fixtures verify |
@@ -148,7 +144,7 @@ The [paired replay guide](evals/README.md) covers GPT, Codex, and optional local
 | Whether an override is required | `sluice recheck` blocks a threshold-breaching change in Python, JavaScript, TypeScript, Java, or Go and accepts the same Git tree with a valid trailer and trusted approval. Other fixtures cover configured file scopes, the staged index, Sonar requirements, and extraction. [Re-check integration tests](tests/test_recheck.py) |
 | What the Lizard sweep reads | Lizard measures committed blobs, including Java and Go and a configured custom suffix, and leaves matching captures alone on replay. [Lizard tests](tests/test_lizard_scan.py) |
 
-Development used a frozen 20-repository pilot. This release includes selected locked fixtures and an exploratory reviewer harness. The automated checks establish behavior on those fixtures. Reviewer decision impact, live retrieval precision, and fleet throughput require separate evaluation.
+Development used a frozen 20-repository pilot. This release includes selected locked fixtures, and the [reviewer pilot harness](experiments/evals/README.md) is archived under `experiments/`. The automated checks establish behavior on the fixtures. Reviewer decision impact, live retrieval precision, and fleet throughput require separate evaluation.
 
 ## Out of scope
 

@@ -8,10 +8,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .antipattern import blocks, churn_at, function_changes, git_delta, inspect_blob, movement
 from .collector import CHURN_WINDOW
 from .lizard_scan import DEFAULT_LANGUAGES, analyzer_suffix, read_blob
 from .patch_gate import DELTAS, measure_row, valid_approval
+from .recheck_metrics import blocks, churn_at, function_changes, git_churn_observation, inspect_blob, movement
 from .sources import Repo, configurations, git, git_environment, snapshot, unique_keys, valid_path
 from .store import canonical
 
@@ -66,7 +66,7 @@ def base_observations(repo, base):
                     "-n", str(CHURN_WINDOW + 1), base, "--").decode().splitlines()
     if len(revisions) <= CHURN_WINDOW and git(repo, "rev-parse", "--is-shallow-repository").strip() == b"true":
         raise ValueError("Shallow history does not cover the 20-commit churn window and its parent")
-    return [git_delta(repo, sha)[1] for sha in revisions[-CHURN_WINDOW:]]
+    return [git_churn_observation(repo, sha) for sha in revisions[-CHURN_WINDOW:]]
 
 
 def scan_sources(repo, base, tree, changes):

@@ -1,6 +1,6 @@
 import unittest
 
-from evals.reviewer_gate import authorize, directional_change
+from experiments.evals.reviewer_gate import authorize, directional_change
 
 
 class ReviewerGateTest(unittest.TestCase):

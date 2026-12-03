@@ -10,14 +10,14 @@ import sys
 from pathlib import Path
 from urllib.request import ProxyHandler, Request, build_opener
 
-from sluice.antipattern import blocks, churn_at, git_delta, significant
 from sluice.collector import CHURN_WINDOW
+from sluice.recheck_metrics import blocks, churn_at, git_churn_observation, significant
 from sluice.sources import configurations, git
 from sluice.store import canonical, digest
 
 from .transition_reviewer import historical_excerpt, retrieve
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests/fixtures"
 SKILL = ROOT / "skills/sluice/SKILL.md"
 SEED = 20261203
@@ -84,7 +84,7 @@ def duplication(repo, revision, path):
 
 def base_churn(repo, base, path):
     history = git(repo, "rev-list", "--first-parent", "-n", str(CHURN_WINDOW), "--reverse", base, "--")
-    observations = [git_delta(repo, sha)[1] for sha in history.decode().splitlines()]
+    observations = [git_churn_observation(repo, sha) for sha in history.decode().splitlines()]
     churn = churn_at(observations)
     values = sorted((count for count in churn.values() if count), reverse=True)
     return bool(values and churn.get(path, 0) >= values[(len(values) - 1) // 4])
